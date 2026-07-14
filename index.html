@@ -13,78 +13,94 @@
   --ink:#101B2D; --ink-2:#5A6379; --ink-3:#8A93A6;
   --line:#D8DFEA; --line-2:#E8EDF4;
   --brand:#0E7C86; --brand-ink:#0B5E66;
-  --exceed:#0E9F6E; --meet:#2563EB; --below:#D97706; --fail:#DC2626;
-  --radius:14px; --radius-sm:9px;
-  --shadow:0 1px 2px rgba(16,27,45,.04),0 8px 24px rgba(16,27,45,.06);
+  --green:#0E9F6E; --amber:#D97706; --red:#DC2626; --blue:#2563EB;
+  --radius:14px; --shadow:0 1px 2px rgba(16,27,45,.04),0 8px 24px rgba(16,27,45,.06);
   --mono:"Space Grotesk",ui-monospace,SFMono-Regular,Menlo,monospace;
   --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{
-  background:
-    radial-gradient(1200px 600px at 80% -10%, #F2F6FA 0%, rgba(242,246,250,0) 60%),
-    var(--bg);
-  color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.45;
-  -webkit-font-smoothing:antialiased; padding:0 0 80px;
-}
-.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+body{background:radial-gradient(1200px 600px at 80% -10%, #F2F6FA 0%, rgba(242,246,250,0) 60%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;padding:0 0 90px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
 h1,h2,h3{margin:0;font-family:var(--mono);font-weight:600;letter-spacing:-.01em}
 button{font-family:var(--sans);cursor:pointer}
-input,select{font-family:var(--sans)}
-input:focus-visible,select:focus-visible,button:focus-visible{
-  outline:2px solid var(--brand);outline-offset:1px;border-radius:6px}
+input,select,textarea{font-family:var(--sans)}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--brand);outline-offset:1px;border-radius:6px}
 .tnum{font-variant-numeric:tabular-nums;font-family:var(--mono)}
-
-/* ---------- header ---------- */
-header.top{position:sticky;top:0;z-index:30;
-  background:rgba(234,238,243,.82);backdrop-filter:saturate(180%) blur(10px);
-  border-bottom:1px solid var(--line)}
-.top-inner{display:flex;align-items:center;gap:18px;padding:16px 22px;max-width:1220px;margin:0 auto;flex-wrap:wrap}
+header.top{position:sticky;top:0;z-index:40;background:rgba(234,238,243,.86);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;gap:16px;padding:14px 22px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
 .brand-mark{display:flex;align-items:center;gap:11px}
-.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(150deg,var(--ink),#26364F);
-  display:grid;place-items:center;color:#fff;font-family:var(--mono);font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(150deg,var(--ink),#26364F);display:grid;place-items:center;color:#fff;font-family:var(--mono);font-weight:700;font-size:15px;box-shadow:var(--shadow)}
 .brand-mark .t1{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.1}
-.brand-mark .t2{font-size:11.5px;color:var(--ink-2);letter-spacing:.02em}
-.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);
-  padding:8px 13px;border-radius:9px;font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;gap:7px;
-  transition:border-color .15s,background .15s,transform .05s}
+.brand-mark .t2{font-size:11.5px;color:var(--ink-2)}
+.views{display:flex;gap:3px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:11px;box-shadow:var(--shadow)}
+.vtab{border:none;background:transparent;color:var(--ink-2);padding:7px 15px;border-radius:8px;font-size:13px;font-weight:500;font-family:var(--mono)}
+.vtab.active{background:var(--ink);color:#fff}
+.vtab:hover:not(.active){background:var(--panel-2);color:var(--ink)}
+.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 13px;border-radius:9px;font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,background .15s,transform .05s}
 .btn:hover{border-color:#B9C4D4;background:#fff}
 .btn:active{transform:translateY(1px)}
 .btn svg{width:14px;height:14px}
 .btn.ghost{background:transparent}
-.btn.danger:hover{border-color:#F0B4B4;color:var(--fail)}
+.btn.danger:hover{border-color:#F0B4B4;color:var(--red)}
 .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.primary:hover{background:#1c2b44}
-
-/* ---------- period tabs ---------- */
-.periods{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);
-  padding:4px;border-radius:11px;box-shadow:var(--shadow)}
-.ptab{border:none;background:transparent;color:var(--ink-2);padding:7px 14px;border-radius:8px;
-  font-size:12.5px;font-weight:500;font-family:var(--mono);letter-spacing:.01em}
-.ptab.active{background:var(--ink);color:#fff}
-.ptab:hover:not(.active){background:var(--panel-2);color:var(--ink)}
-
-/* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:18px;margin:24px 0 8px}
+.btn.brand{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.brand:hover{background:var(--brand-ink)}
+.btn.brand:disabled{opacity:.5;cursor:default}
+.switch-wrap{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12px;font-weight:500;color:var(--ink-2);cursor:pointer}
+.switch{position:relative;width:36px;height:21px;flex:none}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .track{position:absolute;inset:0;background:#CBD4E1;border-radius:999px;transition:.18s}
+.switch .thumb{position:absolute;top:3px;left:3px;width:15px;height:15px;background:#fff;border-radius:50%;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .track{background:var(--brand)}
+.switch input:checked + .track + .thumb{left:18px}
+.subbar{background:var(--panel);border-bottom:1px solid var(--line-2)}
+.subbar-inner{display:flex;align-items:center;gap:14px;padding:11px 22px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.month-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}
+.seg button{border:none;background:transparent;padding:7px 13px;font-size:12.5px;font-weight:600;font-family:var(--mono);color:var(--ink-2)}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:hover:not(.on){background:var(--panel-2);color:var(--ink)}
+.yr{display:inline-flex;align-items:center;gap:2px}
+.yr .ylabel{font-family:var(--mono);font-weight:600;font-size:14px;min-width:52px;text-align:center}
+.today-pill{font-size:11.5px;font-family:var(--mono);font-weight:600;color:var(--ink-2);background:var(--panel-2);border:1px solid var(--line-2);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.today-pill b{color:var(--brand-ink)}
+.pn-btn.now{border-color:var(--brand);color:var(--brand)}
+.formula-input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;font-family:var(--mono);background:var(--panel-2);color:var(--ink)}
+.mnote .fld{margin-bottom:12px}
+.mnote .fld:last-child{margin-bottom:0}
+.info.has-formula{color:var(--brand);border-color:var(--brand)}
+.info{cursor:pointer}
+.mn-btn{border:1px solid var(--line);background:var(--panel);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--ink-2)}
+.mn-btn:hover{border-color:#B9C4D4;color:var(--ink)}
+.mn-btn svg{width:15px;height:15px}
+.month-sel{border:1px solid var(--line);background:var(--panel-2);border-radius:9px;padding:7px 12px;font-family:var(--mono);font-weight:600;font-size:14px;color:var(--ink);min-width:130px}
+.mini-btn{border:1px dashed var(--line);background:var(--panel-2);color:var(--ink-2);padding:7px 11px;border-radius:8px;font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand);border-style:solid}
+.mini-btn svg{width:13px;height:13px}
+.save-area{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reason-input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.5px;width:280px;max-width:44vw;background:var(--panel)}
+.reason-input::placeholder{color:var(--ink-3)}
+.dirty-ind{font-size:12px;font-weight:600;font-family:var(--mono);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dirty-ind.dirty{color:var(--amber)} .dirty-ind.clean{color:var(--green)}
+.dirty-ind .d{width:8px;height:8px;border-radius:50%;background:currentColor}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:18px;margin:22px 0 6px}
 .score-card{padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.score-card::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;
-  background:radial-gradient(circle,rgba(14,124,134,.10),transparent 70%);pointer-events:none}
+.score-card::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(14,124,134,.10),transparent 70%);pointer-events:none}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-.score-big{font-family:var(--mono);font-weight:700;font-size:66px;line-height:.95;letter-spacing:-.03em;margin:10px 0 2px}
-.score-big small{font-size:26px;font-weight:600;color:var(--ink-2);margin-left:2px}
-.score-big.empty{color:var(--ink-3);font-size:38px}
-.rating-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
-  font-size:12.5px;font-weight:600;font-family:var(--mono);width:fit-content}
+.score-big{font-family:var(--mono);font-weight:700;font-size:62px;line-height:.95;letter-spacing:-.03em;margin:10px 0 4px}
+.score-big small{font-size:24px;font-weight:600;color:var(--ink-2)}
+.score-big.empty{color:var(--ink-3);font-size:34px}
+.rating-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;font-family:var(--mono);width:fit-content}
 .dot{width:9px;height:9px;border-radius:50%}
-.chip-exceed{background:rgba(14,159,110,.12);color:var(--exceed)} .chip-exceed .dot{background:var(--exceed)}
-.chip-meet{background:rgba(37,99,235,.12);color:var(--meet)} .chip-meet .dot{background:var(--meet)}
-.chip-below{background:rgba(217,119,6,.13);color:var(--below)} .chip-below .dot{background:var(--below)}
-.chip-fail{background:rgba(220,38,38,.11);color:var(--fail)} .chip-fail .dot{background:var(--fail)}
+.chip-exceed{background:rgba(14,159,110,.12);color:var(--green)} .chip-exceed .dot{background:var(--green)}
+.chip-meet{background:rgba(37,99,235,.12);color:var(--blue)} .chip-meet .dot{background:var(--blue)}
+.chip-below{background:rgba(217,119,6,.13);color:var(--amber)} .chip-below .dot{background:var(--amber)}
+.chip-fail{background:rgba(220,38,38,.11);color:var(--red)} .chip-fail .dot{background:var(--red)}
 .chip-empty{background:var(--panel-2);color:var(--ink-3)} .chip-empty .dot{background:var(--ink-3)}
-
 .band-card{padding:22px 24px;display:flex;flex-direction:column;gap:18px}
 .band-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .band-title{font-family:var(--mono);font-weight:600;font-size:15px}
@@ -93,88 +109,132 @@ header.top{position:sticky;top:0;z-index:30;
 .band{height:16px;border-radius:8px;display:flex;overflow:hidden;border:1px solid var(--line)}
 .zone{height:100%}
 .zone.z-fail{background:repeating-linear-gradient(45deg,#FBE3E3,#FBE3E3 6px,#F8D7D7 6px,#F8D7D7 12px)}
-.zone.z-below{background:#FBEAD3}
-.zone.z-meet{background:#DCE7FB}
-.zone.z-exceed{background:#D3F0E3}
+.zone.z-below{background:#FBEAD3} .zone.z-meet{background:#DCE7FB} .zone.z-exceed{background:#D3F0E3}
 .marker{position:absolute;top:20px;width:2px;height:28px;background:var(--ink);border-radius:2px;transition:left .4s cubic-bezier(.2,.7,.2,1)}
-.marker::before{content:"";position:absolute;top:-6px;left:-4px;width:10px;height:10px;background:var(--ink);
-  border:2px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.marker::before{content:"";position:absolute;top:-6px;left:-4px;width:10px;height:10px;background:var(--ink);border:2px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .zlabels{display:flex;margin-top:9px;font-size:10.5px;color:var(--ink-2);font-family:var(--mono)}
 .zlabels span{text-align:center}
 .mini-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
-.stat{flex:1;min-width:120px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:10px;padding:11px 13px}
+.stat{flex:1;min-width:110px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:10px;padding:11px 13px}
 .stat .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
 .stat .v{font-family:var(--mono);font-weight:600;font-size:19px;margin-top:3px}
-.warnpill{font-size:11px;font-weight:600;color:var(--below);font-family:var(--mono)}
-.okpill{font-size:11px;font-weight:600;color:var(--exceed);font-family:var(--mono)}
-
-/* ---------- section cards ---------- */
-.sections{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.warnpill{font-size:11px;font-weight:600;color:var(--amber);font-family:var(--mono)}
+.okpill{font-size:11px;font-weight:600;color:var(--green);font-family:var(--mono)}
+.sections{display:flex;flex-direction:column;gap:16px;margin-top:20px}
 .section{overflow:hidden}
-.sec-head{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
-.sec-name{font-family:var(--mono);font-weight:600;font-size:16px;letter-spacing:-.01em;border:1px solid transparent;
-  background:transparent;padding:4px 7px;border-radius:7px;min-width:180px;max-width:340px;color:var(--ink);flex:1}
+.sec-head{display:flex;align-items:center;gap:14px;padding:15px 20px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.sec-name{font-family:var(--mono);font-weight:600;font-size:16px;letter-spacing:-.01em;border:1px solid transparent;background:transparent;padding:4px 7px;border-radius:7px;min-width:170px;max-width:340px;color:var(--ink);flex:1}
 .sec-name:hover{background:var(--panel-2)} .sec-name:focus{background:var(--panel-2);border-color:var(--line)}
 .sec-meta{display:flex;align-items:center;gap:16px;margin-left:auto;flex-wrap:wrap}
 .wfield{display:flex;align-items:center;gap:7px}
 .wfield label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-.w-input{width:64px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:6px 8px;
-  font-family:var(--mono);font-weight:600;font-size:13px;color:var(--brand-ink);background:var(--panel-2)}
-.w-input.metric{width:58px}
+.w-input{width:62px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-family:var(--mono);font-weight:600;font-size:13px;color:var(--brand-ink);background:var(--panel-2)}
 .pct{color:var(--ink-3);font-family:var(--mono);font-size:12px}
-.sec-score{font-family:var(--mono);font-weight:700;font-size:20px;min-width:64px;text-align:right}
+.sec-score{font-family:var(--mono);font-weight:700;font-size:20px;min-width:62px;text-align:right}
 .sec-score small{font-size:12px;color:var(--ink-2);font-weight:600}
-
-/* metric grid */
-.grid-head,.mrow{display:grid;
-  grid-template-columns:minmax(160px,2.4fr) 74px 70px 66px 84px 84px 78px 34px;
-  gap:10px;align-items:center}
 .grid-scroll{overflow-x:auto}
-.grid-inner{min-width:720px;padding:4px 20px 8px}
-.grid-head{padding:12px 0 8px;border-bottom:1px solid var(--line-2);position:sticky}
-.grid-head span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-.grid-head .r,.mrow .r{text-align:right}
-.grid-head .c,.mrow .c{text-align:center}
-.mrow{padding:9px 0;border-bottom:1px solid var(--line-2)}
-.mrow:last-child{border-bottom:none}
+.grid-inner{min-width:820px;padding:4px 20px 8px}
+.grid-head{display:grid;grid-template-columns:minmax(150px,2.2fr) 70px 60px 62px 82px 82px 74px 34px 34px;gap:10px;padding:12px 0 8px;border-bottom:1px solid var(--line-2)}
+.grid-head span{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.grid-head .r{text-align:right} .grid-head .c{text-align:center}
+.metric{border-bottom:1px solid var(--line-2)}
+.metric:last-child{border-bottom:none}
+.mrow{display:grid;grid-template-columns:minmax(150px,2.2fr) 70px 60px 62px 82px 82px 74px 34px 34px;gap:10px;align-items:center;padding:9px 0}
 .m-name-wrap{display:flex;align-items:center;gap:6px;min-width:0}
-.m-name{border:1px solid transparent;background:transparent;padding:5px 7px;border-radius:7px;width:100%;
-  font-size:13.5px;font-weight:500;color:var(--ink);min-width:0}
+.m-name{border:1px solid transparent;background:transparent;padding:5px 7px;border-radius:7px;width:100%;font-size:13.5px;font-weight:500;color:var(--ink);min-width:0}
 .m-name:hover{background:var(--panel-2)} .m-name:focus{background:var(--panel-2);border-color:var(--line)}
-.info{position:relative;flex:none;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);
-  color:var(--ink-3);font-size:10px;font-weight:700;display:grid;place-items:center;background:var(--panel-2);cursor:help}
+.info{position:relative;flex:none;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);color:var(--ink-3);font-size:10px;font-weight:700;display:grid;place-items:center;background:var(--panel-2);cursor:help}
 .info:hover{color:var(--brand);border-color:var(--brand)}
-.info .tip{position:absolute;left:0;top:22px;z-index:20;width:250px;background:var(--ink);color:#fff;
-  padding:9px 11px;border-radius:9px;font-size:11.5px;line-height:1.4;font-weight:400;font-family:var(--sans);
-  opacity:0;visibility:hidden;transform:translateY(-3px);transition:.15s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.info .tip{position:absolute;left:0;top:22px;z-index:20;width:240px;background:var(--ink);color:#fff;padding:9px 11px;border-radius:9px;font-size:11.5px;line-height:1.4;font-weight:400;font-family:var(--sans);opacity:0;visibility:hidden;transform:translateY(-3px);transition:.15s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .info:hover .tip{opacity:1;visibility:visible;transform:translateY(0)}
 .dir-toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.dir-toggle button{border:none;background:var(--panel);padding:5px 0;width:33px;font-family:var(--mono);
-  font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.dir-toggle button{border:none;background:var(--panel);padding:5px 0;width:30px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-3)}
 .dir-toggle button.on{background:var(--ink);color:#fff}
-.unit-input{width:100%;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 4px;
-  font-family:var(--mono);font-size:12px;background:var(--panel-2);color:var(--ink-2)}
-.num-input{width:100%;text-align:right;border:1px solid var(--line);border-radius:8px;padding:6px 8px;
-  font-family:var(--mono);font-size:13px}
-.num-input.input-yellow{background:#FFFBEF;border-color:#F0E3BE}
+.unit-input{width:100%;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 4px;font-family:var(--mono);font-size:12px;background:var(--panel-2);color:var(--ink-2)}
+.num-input{width:100%;text-align:right;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-family:var(--mono);font-size:13px}
+.num-input.yellow{background:#FFFBEF;border-color:#F0E3BE}
 .num-input.actual{background:#EFF6FF;border-color:#CBDFF6}
 .attain{font-family:var(--mono);font-weight:600;font-size:13.5px;text-align:right}
-.attain.g{color:var(--exceed)} .attain.b{color:var(--meet)} .attain.a{color:var(--below)} .attain.r{color:var(--fail)}
-.attain.none{color:var(--ink-3);font-weight:400}
-.rm{border:none;background:transparent;color:var(--ink-3);width:28px;height:28px;border-radius:7px;display:grid;place-items:center}
-.rm:hover{background:#FBEDED;color:var(--fail)}
-.rm svg{width:15px;height:15px}
+.attain.g{color:var(--green)} .attain.b{color:var(--blue)} .attain.a{color:var(--amber)} .attain.r{color:var(--red)} .attain.none{color:var(--ink-3);font-weight:400}
+.iconbtn{border:none;background:transparent;color:var(--ink-3);width:28px;height:28px;border-radius:7px;display:grid;place-items:center;position:relative}
+.iconbtn:hover{background:var(--panel-2);color:var(--ink)}
+.iconbtn svg{width:15px;height:15px}
+.iconbtn.rm:hover{background:#FBEDED;color:var(--red)}
+.iconbtn.has-note{color:var(--brand)}
+.iconbtn.has-note::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.mnote{display:none;padding:2px 0 12px}
+.mnote.open{display:block}
+.mnote textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;font-family:var(--sans);resize:vertical;min-height:52px;background:var(--panel-2);color:var(--ink)}
+.mnote .nl{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:5px}
 .sec-foot{display:flex;gap:10px;padding:12px 20px 16px;flex-wrap:wrap;align-items:center}
-.mini-btn{border:1px dashed var(--line);background:var(--panel-2);color:var(--ink-2);padding:7px 12px;border-radius:8px;
-  font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
-.mini-btn:hover{border-color:var(--brand);color:var(--brand);border-style:solid}
-.mini-btn svg{width:13px;height:13px}
 select.lib{border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);border-radius:8px;padding:7px 10px;font-size:12px;max-width:210px}
 .wsum{margin-left:auto;font-size:11.5px;font-family:var(--mono);color:var(--ink-2)}
 .add-section{margin-top:18px;width:100%;justify-content:center;padding:14px;font-size:13px}
-
-/* settings popover */
-.pop{position:fixed;inset:0;background:rgba(16,27,45,.42);z-index:50;display:none;place-items:center;padding:20px}
+.rev-summary{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.rev-kpi{flex:1;min-width:150px;padding:18px 20px}
+.rev-kpi .n{font-family:var(--mono);font-weight:700;font-size:34px;line-height:1}
+.rev-kpi .l{font-size:12px;color:var(--ink-2);margin-top:4px;font-weight:500}
+.rev-kpi.g .n{color:var(--green)} .rev-kpi.y .n{color:var(--amber)} .rev-kpi.r .n{color:var(--red)} .rev-kpi.na .n{color:var(--ink-3)}
+.rev-sec{margin-top:16px;padding:0}
+.rev-sec-head{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line-2)}
+.rev-sec-head h3{font-size:16px}
+.rev-sec-score{margin-left:auto;font-family:var(--mono);font-weight:700;font-size:19px}
+.statuspill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;font-family:var(--mono)}
+.st-g{background:rgba(14,159,110,.13);color:var(--green)} .st-g .dot{background:var(--green)}
+.st-y{background:rgba(217,119,6,.14);color:var(--amber)} .st-y .dot{background:var(--amber)}
+.st-r{background:rgba(220,38,38,.12);color:var(--red)} .st-r .dot{background:var(--red)}
+.st-na{background:var(--panel-2);color:var(--ink-3)} .st-na .dot{background:var(--ink-3)}
+.rev-row{display:grid;grid-template-columns:minmax(160px,2fr) 90px 90px 80px 130px;gap:12px;align-items:center;padding:11px 20px;border-bottom:1px solid var(--line-2)}
+.rev-row:last-child{border-bottom:none}
+.rev-row .lbl{font-weight:500}
+.rev-row .lbl .plan{display:block;font-size:11.5px;color:var(--ink-2);font-weight:400;margin-top:3px}
+.rev-row .v{font-family:var(--mono);text-align:right;font-size:13px}
+.rev-row .muted{color:var(--ink-3)}
+.rev-head{display:grid;grid-template-columns:minmax(160px,2fr) 90px 90px 80px 130px;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line-2)}
+.rev-head span{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.rev-head .r{text-align:right}
+.hist{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.hentry{padding:16px 20px}
+.hentry-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.htime{font-family:var(--mono);font-weight:600;font-size:14px}
+.hmonth{font-size:11px;font-weight:600;font-family:var(--mono);background:var(--panel-2);border:1px solid var(--line);padding:3px 9px;border-radius:999px;color:var(--ink-2)}
+.hreason{margin-top:9px;font-size:13px;background:var(--panel-2);border-left:3px solid var(--brand);padding:9px 12px;border-radius:0 8px 8px 0}
+.hreason.none{color:var(--ink-3);border-left-color:var(--line);font-style:italic}
+.hchanges{margin:11px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.hchanges li{font-size:12.5px;color:var(--ink-2);padding-left:16px;position:relative;font-family:var(--sans)}
+.hchanges li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
+.hrestore{margin-left:auto}
+.empty-state{text-align:center;padding:60px 20px;color:var(--ink-3)}
+.empty-state h3{font-size:18px;color:var(--ink-2);margin-bottom:8px}
+.signoff{margin-top:16px;padding:0}
+.signoff-head{padding:16px 20px;border-bottom:1px solid var(--line-2)}
+.signoff-head h3{font-size:16px}
+.signoff-sub{font-size:12px;color:var(--ink-2);margin-top:3px}
+.signoff-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 20px}
+.signer{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel-2)}
+.signer.done{border-color:#BFE3D2;background:#F1FAF6}
+.signer.stale{border-color:#F0DFB8;background:#FDF8EE}
+.signer-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.signer-name{font-family:var(--mono);font-weight:700;font-size:15px}
+.signer-status{font-size:11px;font-weight:600;font-family:var(--mono);padding:3px 9px;border-radius:999px}
+.signer-status.ok{background:rgba(14,159,110,.14);color:var(--green)}
+.signer-status.warn{background:rgba(217,119,6,.15);color:var(--amber)}
+.signer-status.wait{background:var(--panel);color:var(--ink-3);border:1px solid var(--line)}
+.sig-img{display:block;max-width:100%;height:64px;object-fit:contain;object-position:left;margin:10px 0 6px}
+.signer-meta{font-size:11px;color:var(--ink-2);font-family:var(--mono)}
+.signer-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.signoff-foot{padding:13px 20px;border-top:1px solid var(--line-2);font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+.signoff-foot.ok{color:var(--green)} .signoff-foot.ok .dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.signoff-foot.warn{color:var(--amber)} .signoff-foot.wait{color:var(--ink-2)}
+.sig-card{max-width:520px}
+.sig-hint{font-size:12.5px;color:var(--ink-2);margin-bottom:10px}
+.sig-canvas{width:100%;height:170px;border:1px dashed var(--line);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+.sig-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rev-signoff{margin-top:12px;padding:13px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rev-signoff .lbl{font-family:var(--mono);font-weight:600;font-size:13px}
+.hsig{height:44px;margin-top:8px;object-fit:contain;object-position:left;display:block;max-width:220px}
+@media (max-width:640px){ .signoff-grid{grid-template-columns:1fr} }
+.pop{position:fixed;inset:0;background:rgba(16,27,45,.42);z-index:60;display:none;place-items:center;padding:20px}
 .pop.open{display:grid}
 .pop-card{background:var(--panel);border-radius:16px;max-width:440px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden}
 .pop-head{padding:18px 22px;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center}
@@ -184,33 +244,10 @@ select.lib{border:1px solid var(--line);background:var(--panel-2);color:var(--in
 .set-row .lbl small{display:block;color:var(--ink-2);font-size:11.5px}
 .set-row input{width:90px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-family:var(--mono);font-weight:600}
 .pop-foot{padding:14px 22px;border-top:1px solid var(--line-2);display:flex;justify-content:flex-end;gap:8px}
-
-/* toast */
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;
-  background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:500;
-  z-index:60;transition:.25s;box-shadow:0 12px 34px rgba(0,0,0,.28);pointer-events:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:70;transition:.25s;box-shadow:0 12px 34px rgba(0,0,0,.28);pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
 .foot-note{margin-top:26px;color:var(--ink-3);font-size:11.5px;line-height:1.6;text-align:center}
-kbd{font-family:var(--mono);background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;font-size:11px}
-
-/* auto-balance switch */
-.switch-wrap{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid var(--line);
-  border-radius:9px;background:var(--panel);font-size:12.5px;font-weight:500;color:var(--ink-2);cursor:pointer}
-.switch-wrap:hover{border-color:#B9C4D4}
-.switch{position:relative;width:38px;height:22px;flex:none}
-.switch input{opacity:0;width:0;height:0;position:absolute}
-.switch .track{position:absolute;inset:0;background:#CBD4E1;border-radius:999px;transition:.18s}
-.switch .thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;
-  transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.switch input:checked + .track{background:var(--brand)}
-.switch input:checked + .track + .thumb{left:19px}
-.switch input:focus-visible + .track{outline:2px solid var(--brand);outline-offset:2px}
-
-@media (max-width:820px){
-  .hero{grid-template-columns:1fr}
-  .top-inner{gap:12px}
-}
+@media (max-width:860px){ .hero{grid-template-columns:1fr} .reason-input{width:200px} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -219,24 +256,19 @@ kbd{font-family:var(--mono);background:var(--panel);border:1px solid var(--line)
   <div class="top-inner">
     <div class="brand-mark">
       <div class="logo">M</div>
-      <div>
-        <div class="t1">CEO Performance Scorecard</div>
-        <div class="t2">Mailmend · weighted operating score</div>
-      </div>
+      <div><div class="t1">CEO Performance Scorecard</div><div class="t2">Mailmend · monthly & quarterly operating score</div></div>
     </div>
-    <div class="periods" id="periods"></div>
+    <div class="views" id="views"></div>
     <div class="top-actions">
-      <label class="switch-wrap" title="When on, changing one weight rebalances the others so the group totals 100%">
+      <label class="switch-wrap" title="When on, changing one weight rebalances the others to total 100%">
         <span class="switch"><input type="checkbox" id="autoBalance"><span class="track"></span><span class="thumb"></span></span>
         Auto-balance
       </label>
       <button class="btn ghost" id="btnSettings" title="Cap & rating thresholds">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        Settings
       </button>
-      <button class="btn ghost" id="btnImport">
+      <button class="btn ghost" id="btnImport" title="Import a JSON backup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-        Import
       </button>
       <button class="btn" id="btnExport">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 4v12"/></svg>
@@ -245,596 +277,628 @@ kbd{font-family:var(--mono);background:var(--panel);border:1px solid var(--line)
       <button class="btn danger ghost" id="btnReset">Reset</button>
     </div>
   </div>
+  <div class="subbar">
+    <div class="subbar-inner">
+      <div class="month-nav" id="periodNav"></div>
+      <span class="today-pill" id="todayPill" title="Live date from your device"></span>
+      <div class="save-area">
+        <span class="dirty-ind clean" id="dirtyInd"></span>
+        <input class="reason-input" id="reason" placeholder="Why this change? (e.g. shifted target after review)">
+        <button class="btn brand" id="btnSave">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          Save version
+        </button>
+      </div>
+    </div>
+  </div>
 </header>
-
-<div class="wrap">
-  <section class="hero">
-    <div class="card score-card">
-      <div>
-        <div class="eyebrow">Overall CEO Score · <span id="periodLabel">Q1</span></div>
-        <div class="score-big" id="scoreBig">—</div>
-        <div id="ratingChip"></div>
-      </div>
-      <div class="mini-stats">
-        <div class="stat"><div class="k">On-target line</div><div class="v tnum">100%</div></div>
-        <div class="stat"><div class="k">Sections</div><div class="v tnum" id="secCount">0</div></div>
-      </div>
-    </div>
-
-    <div class="card band-card">
-      <div class="band-head">
-        <div>
-          <div class="band-title">Where the score lands</div>
-          <div class="band-sub">Zones are your rating thresholds. Marker = current overall score.</div>
-        </div>
-        <div id="weightHealth"></div>
-      </div>
-      <div class="band-wrap">
-        <div class="band" id="band"></div>
-        <div class="marker" id="marker" style="left:0%"></div>
-        <div class="zlabels" id="zlabels"></div>
-      </div>
-      <div class="mini-stats">
-        <div class="stat"><div class="k">Section weights total</div><div class="v tnum" id="secWeightSum">—</div></div>
-        <div class="stat"><div class="k">Attainment cap</div><div class="v tnum" id="capStat">120%</div></div>
-        <div class="stat"><div class="k">Metrics scored</div><div class="v tnum" id="metricCount">0</div></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="sections" id="sections"></div>
-  <button class="btn primary add-section" id="btnAddSection">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg>
-    Add category
-  </button>
-
-  <p class="foot-note">
-    Attainment = higher-is-better: Actual ÷ Target · lower-is-better: Target ÷ Actual, capped.<br>
-    Section score = weighted average of its metrics. Overall = Σ (category weight × category score). Weights auto-normalize if they don't total 100%.<br>
-    Data saves automatically. Use <kbd>Export</kbd> to back up or move it between devices.
-  </p>
-</div>
-
-<!-- settings popover -->
+<div class="wrap"><div id="main"></div></div>
 <div class="pop" id="pop">
   <div class="pop-card">
     <div class="pop-head"><h3>Scoring parameters</h3>
-      <button class="rm" id="popClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <button class="iconbtn" id="popClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="pop-body">
       <div class="set-row"><div class="lbl">Attainment cap<small>Ceiling on a single metric (1.2 = 120%)</small></div><input type="number" id="setCap" step="0.05" min="1"></div>
-      <div class="set-row"><div class="lbl">“Exceeding” at or above<small>Top rating band</small></div><input type="number" id="setExc" step="1" min="0"></div>
-      <div class="set-row"><div class="lbl">“Meeting” at or above<small>On-plan band</small></div><input type="number" id="setMeet" step="1" min="0"></div>
-      <div class="set-row"><div class="lbl">“Below Target” at or above<small>Anything under this = Not Meeting</small></div><input type="number" id="setBelow" step="1" min="0"></div>
+      <div class="set-row"><div class="lbl">Overall: “Exceeding” at or above<small>Blended score band</small></div><input type="number" id="setExc" step="1" min="0"></div>
+      <div class="set-row"><div class="lbl">Overall: “Meeting” at or above<small>Blended score band</small></div><input type="number" id="setMeet" step="1" min="0"></div>
+      <div class="set-row"><div class="lbl">“Below” / red line at or above<small>Under this = red, in both rating and review</small></div><input type="number" id="setBelow" step="1" min="0"></div>
+      <div style="font-size:11.5px;color:var(--ink-2);line-height:1.5">In the monthly <b>Review</b>: a metric is <b style="color:var(--green)">green</b> when it hits target (100%+), <b style="color:var(--amber)">yellow</b> when it's between the red line and target, and <b style="color:var(--red)">red</b> when it's under the red line.</div>
     </div>
     <div class="pop-foot"><button class="btn" id="popCancel">Cancel</button><button class="btn primary" id="popSave">Save</button></div>
   </div>
 </div>
-
+<div class="pop" id="sigPop">
+  <div class="pop-card sig-card">
+    <div class="pop-head"><h3 id="sigTitle">Sign</h3>
+      <button class="iconbtn" id="sigClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="pop-body">
+      <div class="sig-hint">Draw your signature in the box below, or reuse your previous one.</div>
+      <canvas id="sigCanvas" class="sig-canvas"></canvas>
+      <div class="sig-actions"><button class="btn" id="sigClear">Clear</button><button class="btn" id="sigPrev">Use previous signature</button></div>
+    </div>
+    <div class="pop-foot"><button class="btn" id="sigCancel">Cancel</button><button class="btn primary" id="sigConfirm">Confirm signature</button></div>
+  </div>
+</div>
+<div class="pop" id="confirmPop">
+  <div class="pop-card" style="max-width:400px">
+    <div class="pop-head"><h3 id="confirmTitle">Please confirm</h3></div>
+    <div class="pop-body"><p id="confirmMsg" style="margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)"></p></div>
+    <div class="pop-foot"><button class="btn" id="confirmNo">Cancel</button><button class="btn primary" id="confirmYes">Confirm</button></div>
+  </div>
+</div>
 <input type="file" id="fileInput" accept="application/json" style="display:none">
 <div class="toast" id="toast"></div>
-
 <script>
 "use strict";
-const STORE_KEY="mailmend_ceo_scorecard_v1";
-const PERIODS=[["q1","Q1"],["q2","Q2"],["q3","Q3"],["q4","Q4"],["fy","Full Year"]];
+const STORE_KEY="mailmend_ceo_scorecard_v2";
 let uid=0; const nid=()=>"id"+(++uid)+"_"+Math.random().toString(36).slice(2,6);
-
-/* ---------- metric library (name, dir, unit, formula) grouped by category ---------- */
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const isQ=k=>k.indexOf("-Q")>-1;
+const ymNow=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");};
+const ymLabel=k=>{ if(isQ(k)){const p=k.split("-Q");return "Q"+p[1]+" "+p[0];} const p=k.split("-").map(Number); return MONTHS[p[1]-1]+" "+p[0]; };
+const keyFor=(y,type,n)=> type==="quarter" ? (y+"-Q"+n) : (y+"-"+String(n).padStart(2,"0"));
+const pType=k=> isQ(k)?"quarter":"month";
+const pYear=k=> Number(k.split("-")[0]);
+const pIndex=k=> isQ(k)? Number(k.split("-Q")[1]) : Number(k.split("-")[1]);
+const curYear=()=>new Date().getFullYear();
+const curMonth=()=>new Date().getMonth()+1;
+const curQuarter=()=>Math.floor(new Date().getMonth()/3)+1;
+const curKey=type=> type==="quarter" ? (curYear()+"-Q"+curQuarter()) : (curYear()+"-"+String(curMonth()).padStart(2,"0"));
+const ymAdd=(k,n)=>{let p=k.split("-").map(Number),y=p[0],m=p[1]+n;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return y+"-"+String(m).padStart(2,"0");};
+const clone=o=>JSON.parse(JSON.stringify(o));
 const LIBRARY={
-"Financial":[
- ["Revenue Growth %","H","%","(Current Rev − Prior Rev) ÷ Prior Rev × 100"],
- ["Net Margin %","H","%","Net Profit ÷ Revenue × 100"],
- ["Gross Margin %","H","%","Gross Profit ÷ Revenue × 100"],
- ["Monthly Net Profit","H","$","Revenue − all expenses, per month"],
- ["Monthly Gross Profit","H","$","Revenue − COGS, per month"],
- ["EBITDA","H","$","Net Profit + Interest + Tax + Depreciation + Amortisation"],
- ["Cash Runway (months)","H","mo","Cash Balance ÷ Avg Monthly Net Burn"],
- ["Cash Balance","H","$","Cash in bank at period end"],
- ["Avg Monthly Cash Collected","H","$","Total cash collected ÷ months in period"],
- ["Avg Monthly Contracted Revenue","H","$","Total contracted recurring revenue ÷ months"],
- ["Operating Cash Flow","H","$","Net Income + D&A ± change in working capital"],
- ["Profit Growth %","H","%","(Current Profit − Prior Profit) ÷ Prior Profit × 100"],
- ["ARR","H","$","Latest MRR × 12"],
- ["Revenue per Employee","H","$","Total Revenue ÷ number of FTEs"],
- ["Profit per Employee","H","$","Net Profit ÷ number of FTEs"],
-],
-"Sales":[
- ["Close Rate","H","%","Deals won ÷ qualified opportunities × 100"],
- ["Average Deal Size","H","$","Value of closed deals ÷ number of closed deals"],
- ["CAC","L","$","Sales & marketing spend ÷ new customers"],
- ["CAC Payback Period","L","mo","CAC ÷ (monthly ARPA × gross margin %)"],
- ["Sales Cycle Length","L","days","Avg (close date − first contact date)"],
- ["Pipeline Value","H","$","Σ open opportunity value (× stage probability)"],
- ["Forecast Accuracy","H","%","1 − |Forecast − Actual| ÷ Actual × 100"],
- ["Sales Booked","H","#","New deals booked in period"],
- ["Sales Closed","H","#","Deals closed-won in period"],
- ["Cash Collected","H","$","Cash received from customers in period"],
-],
-"Marketing":[
- ["Marketing ROI (blended)","H","%","(Marketing revenue − cost) ÷ cost × 100"],
- ["ROAS (blended)","H","x","Ad-attributed revenue ÷ ad spend"],
- ["Cost per Lead","L","$","Marketing spend ÷ leads generated"],
- ["Cost per Booked Call","L","$","Channel spend ÷ booked calls from channel"],
- ["Cost per Reply (cold email)","L","$","Cold-email cost ÷ replies"],
- ["Cost per Acquisition (channel)","L","$","Channel spend ÷ new customers from channel"],
- ["Website Conversion Rate","H","%","Calls booked from site ÷ visitors × 100"],
- ["Landing Page Conversion Rate","H","%","Conversions ÷ landing-page visitors × 100"],
- ["Marketing Qualified Leads","H","#","Leads meeting MQL criteria"],
- ["Sales Qualified Leads","H","#","Leads accepted by sales as qualified"],
-],
-"Customer Success":[
- ["Net Revenue Retention","H","%","(Start MRR − churn − contraction + expansion) ÷ start MRR × 100"],
- ["Gross Revenue Retention","H","%","(Start MRR − churn − contraction) ÷ start MRR × 100"],
- ["Churn Rate %","L","%","Churned MRR ÷ starting MRR × 100"],
- ["Logo Churn %","L","%","Customers lost ÷ customers at start × 100"],
- ["Expansion Revenue","H","$","Added MRR from existing customers"],
- ["Customer Health Score","H","0-100","Weighted usage + engagement + support + sentiment"],
- ["NPS","H","score","% Promoters − % Detractors"],
- ["CSAT","H","%","Satisfied responses ÷ total responses × 100"],
- ["Time to Onboard","L","days","Avg (onboarding complete − contract signed)"],
- ["Support Response Time","L","hrs","Avg (first response − ticket created)"],
-],
-"Delivery / Operations":[
- ["Time to First Value","L","days","Avg (first A/B test sent − start date)"],
- ["Implementation Time","L","days","Avg (setup complete − onboarding call)"],
- ["Onboarding Time","L","days","Avg (first email to client − form filled)"],
- ["SLA Compliance","H","%","Events meeting SLA ÷ total events × 100"],
- ["Client Success Rate","H","%","Clients hitting success outcome ÷ active clients × 100"],
- ["% Revenue Refunded","L","%","Refunds ÷ revenue × 100"],
- ["% Clients Refunded","L","%","Clients refunded ÷ total clients × 100"],
- ["Capacity Utilisation","H","%","Actual client load ÷ max capacity × 100"],
-],
-"Product":[
- ["Platform Uptime","H","%","(Total time − downtime) ÷ total time × 100"],
- ["Critical Incidents","L","#","Count of Sev-1 incidents"],
- ["Feature Adoption","H","%","Customers using feature ÷ total × 100"],
- ["Feature Release Velocity","H","#","Features shipped per period"],
- ["Bugs Introduced","L","#","New bugs logged"],
- ["Bugs Resolved","H","#","Bugs closed"],
- ["Product Usage","H","#","Active users / key-action count"],
- ["Technical Debt Score","L","score","Outstanding tech-debt items (lower better)"],
-],
-"People":[
- ["Employee Retention","H","%","(Start headcount − departures) ÷ start × 100"],
- ["Employee NPS (eNPS)","H","score","% Promoters − % Detractors (staff)"],
- ["High Performer Retention","H","%","High performers kept ÷ high performers at start × 100"],
- ["Time to Hire","L","days","Avg (offer accepted − requisition opened)"],
- ["Voluntary Turnover","L","%","Voluntary departures ÷ avg headcount × 100"],
- ["Performance Review Completion","H","%","Reviews done ÷ reviews due × 100"],
- ["Training Completion","H","%","Completed required training ÷ total × 100"],
- ["Leadership Bench Strength","H","%","Key roles with ready successor ÷ key roles × 100"],
-],
-"Strategic Execution":[
- ["OKRs Completed","H","%","OKRs achieved ÷ OKRs set × 100"],
- ["Project On-Time %","H","%","On-time projects ÷ total projects × 100"],
- ["Company Priorities Completed","H","%","Priorities done ÷ priorities set × 100"],
- ["Budget Adherence","H","%","Budget ÷ Actual spend × 100"],
- ["Strategic Projects Delivered","H","%","Strategic projects done ÷ planned × 100"],
- ["Project Completion %","H","%","Milestones done ÷ total × 100"],
- ["Risks Mitigated","H","%","Risks mitigated ÷ risks identified × 100"],
- ["Major Risks Identified","H","#","Material risks logged"],
-],
-"Customer Growth & Partnerships":[
- ["LTV:CAC Ratio","H","x","LTV ÷ CAC"],
- ["Renewal Rate","H","%","Contracts renewed ÷ up for renewal × 100"],
- ["% Revenue from Partnerships","H","%","Partner-sourced revenue ÷ total × 100"],
- ["Partner Activation Rate","H","%","Partners signed + sent ≥1 referral ÷ signed × 100"],
- ["LTV","H","$","ARPA × gross margin % × avg lifetime"],
- ["Average Revenue per Customer","H","$","Total revenue ÷ customers"],
- ["Customer Lifetime","H","mo","1 ÷ churn rate"],
- ["Referral Rate","H","%","Customers who referred ÷ total × 100"],
- ["Upsell Rate","H","%","Customers upsold ÷ total × 100"],
- ["Cross-sell Rate","H","%","Customers cross-sold ÷ total × 100"],
- ["Partner Retention Rate","H","%","Partners active in last 90 days ÷ total × 100"],
- ["New Partners Signed","H","#","Partners onboarded in period"],
- ["Active Partners","H","#","Partners who referred ≥1 person"],
- ["Qualified Referrals Received","H","#","Qualified partner referrals in period"],
- ["Referral Pipeline Value","H","$","Σ open value from partner referrals"],
- ["Deals Closed from Partners","H","#","Closed-won deals from partners"],
- ["Close Rate on Partner Referrals","H","%","Partner deals closed ÷ partner referrals × 100"],
- ["Revenue per Partner","H","$","Partner revenue ÷ active partners"],
- ["Calls Taken per Partner","H","#","Partner-sourced calls ÷ active partners"],
-],
+"Financial":[["Revenue Growth %","H","%","(Current Rev - Prior Rev) / Prior Rev x 100"],["Net Margin %","H","%","Net Profit / Revenue x 100"],["Gross Margin %","H","%","Gross Profit / Revenue x 100"],["Monthly Net Profit","H","$","Revenue - all expenses, per month"],["Monthly Gross Profit","H","$","Revenue - COGS, per month"],["EBITDA","H","$","Net Profit + Interest + Tax + Depreciation + Amortisation"],["Cash Runway (months)","H","mo","Cash Balance / Avg Monthly Net Burn"],["Cash Balance","H","$","Cash in bank at period end"],["Avg Monthly Cash Collected","H","$","Total cash collected / months in period"],["Avg Monthly Contracted Revenue","H","$","Contracted recurring revenue / months"],["Operating Cash Flow","H","$","Net Income + D&A +/- change in working capital"],["Profit Growth %","H","%","(Current - Prior Profit) / Prior Profit x 100"],["ARR","H","$","Latest MRR x 12"],["Revenue per Employee","H","$","Total Revenue / FTEs"],["Profit per Employee","H","$","Net Profit / FTEs"]],
+"Sales":[["Close Rate","H","%","Deals won / qualified opportunities x 100"],["Average Deal Size","H","$","Value of closed deals / number of closed deals"],["CAC","L","$","Sales & marketing spend / new customers"],["CAC Payback Period","L","mo","CAC / (monthly ARPA x gross margin %)"],["Sales Cycle Length","L","days","Avg (close - first-contact date)"],["Pipeline Value","H","$","Sum open opportunity value (x stage probability)"],["Forecast Accuracy","H","%","1 - |Forecast - Actual| / Actual x 100"],["Sales Booked","H","#","New deals booked in period"],["Sales Closed","H","#","Deals closed-won in period"],["Cash Collected","H","$","Cash received from customers in period"]],
+"Marketing":[["Marketing ROI (blended)","H","%","(Marketing revenue - cost) / cost x 100"],["ROAS (blended)","H","x","Ad-attributed revenue / ad spend"],["Cost per Lead","L","$","Marketing spend / leads generated"],["Cost per Booked Call","L","$","Channel spend / booked calls"],["Cost per Reply (cold email)","L","$","Cold-email cost / replies"],["Cost per Acquisition (channel)","L","$","Channel spend / new customers from channel"],["Website Conversion Rate","H","%","Calls booked / visitors x 100"],["Landing Page Conversion Rate","H","%","Conversions / landing-page visitors x 100"],["Marketing Qualified Leads","H","#","Leads meeting MQL criteria"],["Sales Qualified Leads","H","#","Leads accepted by sales as qualified"]],
+"Customer Success":[["Net Revenue Retention","H","%","(Start - churn - contraction + expansion) / start x 100"],["Gross Revenue Retention","H","%","(Start - churn - contraction) / start x 100"],["Churn Rate %","L","%","Churned MRR / starting MRR x 100"],["Logo Churn %","L","%","Customers lost / customers at start x 100"],["Expansion Revenue","H","$","Added MRR from existing customers"],["Customer Health Score","H","0-100","Weighted usage + engagement + support + sentiment"],["NPS","H","score","% Promoters - % Detractors"],["CSAT","H","%","Satisfied responses / total responses x 100"],["Time to Onboard","L","days","Avg (onboarding complete - contract signed)"],["Support Response Time","L","hrs","Avg (first response - ticket created)"]],
+"Delivery / Operations":[["Time to First Value","L","days","Avg (first A/B test sent - start date)"],["Implementation Time","L","days","Avg (setup complete - onboarding call)"],["Onboarding Time","L","days","Avg (first email to client - form filled)"],["SLA Compliance","H","%","Events meeting SLA / total x 100"],["Client Success Rate","H","%","Clients hitting success outcome / active x 100"],["% Revenue Refunded","L","%","Refunds / revenue x 100"],["% Clients Refunded","L","%","Clients refunded / total clients x 100"],["Capacity Utilisation","H","%","Actual client load / max capacity x 100"]],
+"Product":[["Platform Uptime","H","%","(Total - downtime) / total x 100"],["Critical Incidents","L","#","Count of Sev-1 incidents"],["Feature Adoption","H","%","Customers using feature / total x 100"],["Feature Release Velocity","H","#","Features shipped per period"],["Bugs Introduced","L","#","New bugs logged"],["Bugs Resolved","H","#","Bugs closed"],["Product Usage","H","#","Active users / key-action count"],["Technical Debt Score","L","score","Outstanding tech-debt items (lower better)"]],
+"People":[["Employee Retention","H","%","(Start headcount - departures) / start x 100"],["Employee NPS (eNPS)","H","score","% Promoters - % Detractors (staff)"],["High Performer Retention","H","%","High performers kept / at start x 100"],["Time to Hire","L","days","Avg (offer accepted - requisition opened)"],["Voluntary Turnover","L","%","Voluntary departures / avg headcount x 100"],["Performance Review Completion","H","%","Reviews done / due x 100"],["Training Completion","H","%","Completed required training / total x 100"],["Leadership Bench Strength","H","%","Key roles with ready successor / total x 100"]],
+"Strategic Execution":[["OKRs Completed","H","%","OKRs achieved / set x 100"],["Project On-Time %","H","%","On-time projects / total x 100"],["Company Priorities Completed","H","%","Priorities done / set x 100"],["Budget Adherence","H","%","Budget / Actual spend x 100"],["Strategic Projects Delivered","H","%","Strategic projects done / planned x 100"],["Project Completion %","H","%","Milestones done / total x 100"],["Risks Mitigated","H","%","Risks mitigated / identified x 100"],["Major Risks Identified","H","#","Material risks logged"]],
+"Customer Growth & Partnerships":[["LTV:CAC Ratio","H","x","LTV / CAC"],["Renewal Rate","H","%","Contracts renewed / up for renewal x 100"],["% Revenue from Partnerships","H","%","Partner-sourced revenue / total x 100"],["Partner Activation Rate","H","%","Partners signed + sent >=1 referral / signed x 100"],["LTV","H","$","ARPA x gross margin % x avg lifetime"],["Average Revenue per Customer","H","$","Total revenue / customers"],["Customer Lifetime","H","mo","1 / churn rate"],["Referral Rate","H","%","Customers who referred / total x 100"],["Upsell Rate","H","%","Customers upsold / total x 100"],["Cross-sell Rate","H","%","Customers cross-sold / total x 100"],["Partner Retention Rate","H","%","Partners active last 90 days / total x 100"],["New Partners Signed","H","#","Partners onboarded in period"],["Active Partners","H","#","Partners who referred >=1 person"],["Qualified Referrals Received","H","#","Qualified partner referrals"],["Referral Pipeline Value","H","$","Sum open value from partner referrals"],["Deals Closed from Partners","H","#","Closed-won deals from partners"],["Close Rate on Partner Referrals","H","%","Partner deals closed / referrals x 100"],["Revenue per Partner","H","$","Partner revenue / active partners"],["Calls Taken per Partner","H","#","Partner-sourced calls / active partners"]]
 };
-
-/* ---------- default seeded scorecard (mirrors the spreadsheet) ---------- */
-function makeMetric(name,dir,unit,weight,target,formula){
-  return {id:nid(),name,dir,unit,weight,target:target,formula:formula||"",
-    actuals:{q1:"",q2:"",q3:"",q4:"",fy:""}};
-}
+const libFormula=(sec,name)=>{const a=(LIBRARY[sec]||[]).find(x=>x[0]===name);return a?a[3]:"";};
+const DEFAULTS=[
+ ["Financial",30,[["Revenue Growth %","H","%",25,10],["Net Margin %","H","%",20,20],["Gross Margin %","H","%",15,70],["Monthly Net Profit","H","$",20,40000],["Cash Runway (months)","H","mo",10,6],["Avg Monthly Cash Collected","H","$",10,120000]]],
+ ["Sales",15,[["Close Rate","H","%",25,30],["Average Deal Size","H","$",15,6000],["CAC","L","$",20,2000],["Sales Cycle Length","L","days",15,21],["Pipeline Value","H","$",10,300000],["Forecast Accuracy","H","%",15,90]]],
+ ["Marketing",10,[["Cost per Lead","L","$",20,40],["Marketing ROI (blended)","H","%",25,300],["ROAS (blended)","H","x",20,3],["Website Conversion Rate","H","%",15,3],["Sales Qualified Leads","H","#",20,40]]],
+ ["Customer Success",12,[["Net Revenue Retention","H","%",25,105],["Gross Revenue Retention","H","%",20,90],["Churn Rate %","L","%",20,5],["NPS","H","score",15,40],["CSAT","H","%",20,90]]],
+ ["Delivery / Operations",10,[["Time to First Value","L","days",20,7],["SLA Compliance","H","%",25,95],["Client Success Rate","H","%",25,85],["% Revenue Refunded","L","%",15,3],["Capacity Utilisation","H","%",15,80]]],
+ ["Product",3,[["Platform Uptime","H","%",40,99.9],["Critical Incidents","L","#",30,1],["Feature Adoption","H","%",30,60]]],
+ ["People",7,[["Employee Retention","H","%",30,90],["Employee NPS (eNPS)","H","score",25,30],["High Performer Retention","H","%",25,95],["Time to Hire","L","days",20,30]]],
+ ["Strategic Execution",8,[["OKRs Completed","H","%",30,80],["Project On-Time %","H","%",25,85],["Company Priorities Completed","H","%",25,90],["Budget Adherence","H","%",20,100]]],
+ ["Customer Growth & Partnerships",5,[["LTV:CAC Ratio","H","x",30,3],["Renewal Rate","H","%",25,90],["% Revenue from Partnerships","H","%",20,20],["Partner Activation Rate","H","%",25,60]]]
+];
+function blankVal(){return{target:"",actual:"",note:""};}
 function seed(){
-  const S=(name,weight,mets)=>({id:nid(),name,weight,metrics:mets.map(m=>{
-    const lib=(LIBRARY[name]||[]).find(x=>x[0]===m[0]);
-    return makeMetric(m[0],m[1],m[2],m[3],m[4],lib?lib[3]:"");
-  })});
-  return {
-    cap:1.20, thresholds:{exceeding:1.00,meeting:0.90,below:0.75}, period:"q1", autoBalance:true,
-    sections:[
-      S("Financial",30,[["Revenue Growth %","H","%",25,10],["Net Margin %","H","%",20,20],
-        ["Gross Margin %","H","%",15,70],["Monthly Net Profit","H","$",20,40000],
-        ["Cash Runway (months)","H","mo",10,6],["Avg Monthly Cash Collected","H","$",10,120000]]),
-      S("Sales",15,[["Close Rate","H","%",25,30],["Average Deal Size","H","$",15,6000],
-        ["CAC","L","$",20,2000],["Sales Cycle Length","L","days",15,21],
-        ["Pipeline Value","H","$",10,300000],["Forecast Accuracy","H","%",15,90]]),
-      S("Marketing",10,[["Cost per Lead","L","$",20,40],["Marketing ROI (blended)","H","%",25,300],
-        ["ROAS (blended)","H","x",20,3],["Website Conversion Rate","H","%",15,3],
-        ["Sales Qualified Leads","H","#",20,40]]),
-      S("Customer Success",12,[["Net Revenue Retention","H","%",25,105],["Gross Revenue Retention","H","%",20,90],
-        ["Churn Rate %","L","%",20,5],["NPS","H","score",15,40],["CSAT","H","%",20,90]]),
-      S("Delivery / Operations",10,[["Time to First Value","L","days",20,7],["SLA Compliance","H","%",25,95],
-        ["Client Success Rate","H","%",25,85],["% Revenue Refunded","L","%",15,3],
-        ["Capacity Utilisation","H","%",15,80]]),
-      S("Product",3,[["Platform Uptime","H","%",40,99.9],["Critical Incidents","L","#",30,1],
-        ["Feature Adoption","H","%",30,60]]),
-      S("People",7,[["Employee Retention","H","%",30,90],["Employee NPS (eNPS)","H","score",25,30],
-        ["High Performer Retention","H","%",25,95],["Time to Hire","L","days",20,30]]),
-      S("Strategic Execution",8,[["OKRs Completed","H","%",30,80],["Project On-Time %","H","%",25,85],
-        ["Company Priorities Completed","H","%",25,90],["Budget Adherence","H","%",20,100]]),
-      S("Customer Growth & Partnerships",5,[["LTV:CAC Ratio","H","x",30,3],["Renewal Rate","H","%",25,90],
-        ["% Revenue from Partnerships","H","%",20,20],["Partner Activation Rate","H","%",25,60]]),
-    ]
-  };
+  const mk=ymNow(); const sections=[]; const monthMetrics={};
+  DEFAULTS.forEach(function(d){var sn=d[0],sw=d[1],mets=d[2];
+    var sec={id:nid(),name:sn,weight:sw,metrics:[]};
+    mets.forEach(function(a){var m={id:nid(),name:a[0],dir:a[1],unit:a[2],weight:a[3],formula:libFormula(sn,a[0]),defTarget:a[4]};
+      sec.metrics.push(m); monthMetrics[m.id]={target:a[4],actual:"",note:""};});
+    sections.push(sec);
+  });
+  var st={cap:1.2,thresholds:{exceeding:1.0,meeting:0.9,below:0.75},autoBalance:true,
+    periodType:"month",year:curYear(),signoffs:{},savedSignatures:{},signatories:["Deji","Miles"],
+    currentMonth:mk,months:{},sections:sections,history:[],savedSnapshot:null};
+  st.months[mk]={label:ymLabel(mk),metrics:monthMetrics};
+  st.savedSnapshot=snapshotOf(st);
+  return st;
 }
-
-let state=seed();
-
-/* ---------- scoring ---------- */
+let state=null, view="scorecard";
+function createPeriod(key){
+  const type=pType(key);
+  const priors=Object.keys(state.months).filter(k=>pType(k)===type && k<key).sort();
+  const src=priors.length? state.months[priors[priors.length-1]].metrics : null;
+  const nm={};
+  state.sections.forEach(s=>s.metrics.forEach(m=>{
+    let t=""; if(src&&src[m.id]) t=src[m.id].target; else if(m.defTarget!==undefined) t=m.defTarget;
+    const note=(src&&src[m.id])?src[m.id].note:"";
+    nm[m.id]={target:t,actual:"",note:note};
+  }));
+  state.months[key]={label:ymLabel(key),metrics:nm};
+}
+function gotoPeriod(key){ if(!state.months[key]) createPeriod(key); state.currentMonth=key; state.periodType=pType(key); state.year=pYear(key); ensureMonth(key); queueSave(); render(); }
+function ensureMonth(mk){
+  if(!state.months[mk]) state.months[mk]={label:ymLabel(mk),metrics:{}};
+  const mm=state.months[mk].metrics;
+  state.sections.forEach(s=>s.metrics.forEach(m=>{ if(!mm[m.id]) mm[m.id]=blankVal(); }));
+  return state.months[mk];
+}
+function mv(mk,mid){ const mo=state.months[mk]; if(!mo) return blankVal(); if(!mo.metrics[mid]) mo.metrics[mid]=blankVal(); return mo.metrics[mid]; }
+const CM=()=>state.currentMonth;
 function num(v){ if(v===""||v===null||v===undefined) return null; const n=Number(v); return isNaN(n)?null:n; }
-function attainment(m,period){
-  const t=num(m.target), a=num(m.actuals[period]);
+function attainment(m,mk){
+  const val=mv(mk,m.id); const t=num(val.target), a=num(val.actual);
   if(t===null||a===null) return null;
   let ratio;
   if(m.dir==="L"){ if(a===0) return state.cap; if(t<=0) return null; ratio=t/a; }
   else { if(t===0) return null; ratio=a/t; }
-  return Math.max(0, Math.min(ratio, state.cap));
+  return Math.max(0,Math.min(ratio,state.cap));
 }
-function sectionScore(sec,period){
-  let wsum=0, acc=0, has=false;
-  sec.metrics.forEach(m=>{ const at=attainment(m,period); if(at!==null){ const w=Math.max(0,num(m.weight)||0);
-    wsum+=w; acc+=w*at; has=true; }});
-  if(!has||wsum===0) return null;
-  return acc/wsum;
-}
-function overallScore(period){
-  let wsum=0, acc=0, has=false;
-  state.sections.forEach(s=>{ const sc=sectionScore(s,period); if(sc!==null){ const w=Math.max(0,num(s.weight)||0);
-    wsum+=w; acc+=w*sc; has=true; }});
-  if(!has||wsum===0) return null;
-  return acc/wsum;
-}
-function ratingOf(score){
-  if(score===null) return {key:"empty",label:"No data yet"};
-  const t=state.thresholds;
-  if(score>=t.exceeding) return {key:"exceed",label:"Exceeding"};
-  if(score>=t.meeting) return {key:"meet",label:"Meeting"};
-  if(score>=t.below) return {key:"below",label:"Below Target"};
-  return {key:"fail",label:"Not Meeting"};
-}
-function attClass(at){ if(at===null) return "none";
-  if(at>=state.thresholds.exceeding) return "g";
-  if(at>=state.thresholds.meeting) return "b";
-  if(at>=state.thresholds.below) return "a"; return "r"; }
-const pct=(x,d=1)=> x===null?"—":(x*100).toFixed(d)+"%";
-
-/* ---------- weight auto-balancing ---------- */
+function sectionScore(sec,mk){ let ws=0,acc=0,has=false;
+  sec.metrics.forEach(m=>{const at=attainment(m,mk); if(at!==null){const w=Math.max(0,num(m.weight)||0); ws+=w; acc+=w*at; has=true;}});
+  return (has&&ws)?acc/ws:null; }
+function overallScore(mk){ let ws=0,acc=0,has=false;
+  state.sections.forEach(s=>{const sc=sectionScore(s,mk); if(sc!==null){const w=Math.max(0,num(s.weight)||0); ws+=w; acc+=w*sc; has=true;}});
+  return (has&&ws)?acc/ws:null; }
+function ratingOf(sc){ if(sc===null) return{key:"empty",label:"No data yet"}; const t=state.thresholds;
+  if(sc>=t.exceeding) return{key:"exceed",label:"Exceeding"}; if(sc>=t.meeting) return{key:"meet",label:"Meeting"};
+  if(sc>=t.below) return{key:"below",label:"Below Target"}; return{key:"fail",label:"Not Meeting"}; }
+function attClass(at){ if(at===null) return"none"; const t=state.thresholds;
+  if(at>=t.exceeding) return"g"; if(at>=t.meeting) return"b"; if(at>=t.below) return"a"; return"r"; }
+function rag(at){ if(at===null) return"na";
+  if(at>=1) return"g"; if(at>=state.thresholds.below) return"y"; return"r"; }
+const RAG_LABEL={g:"On / above target",y:"Below target",r:"Missing target",na:"No data"};
+const ragColor=k=>({g:"var(--green)",y:"var(--amber)",r:"var(--red)",na:"var(--ink-3)"}[k]);
+const pct=(x,d)=> x===null?"—":(x*100).toFixed(d===undefined?1:d)+"%";
 const clamp100=v=>Math.max(0,Math.min(100,Number(v)||0));
 const r1=v=>Math.round(v*10)/10;
-// rescale a group so weights total exactly 100, keeping relative proportions
-function scaleTo100(items){
-  if(!items.length) return;
-  const sum=items.reduce((a,x)=>a+clamp100(x.weight),0);
-  let arr;
-  if(sum===0){ const eq=r1(100/items.length); arr=items.map(()=>eq); }
-  else { arr=items.map(x=>r1(clamp100(x.weight)/sum*100)); }
-  const drift=r1(100-arr.reduce((a,b)=>a+b,0));
-  arr[arr.length-1]=r1(arr[arr.length-1]+drift);
-  items.forEach((x,i)=>x.weight=arr[i]);
-}
-// user set one weight; distribute the remaining budget across the others proportionally
-function balanceGroup(items,changedId){
-  const changed=items.find(x=>x.id===changedId); if(!changed) return;
-  const v=clamp100(changed.weight); changed.weight=v;
-  const others=items.filter(x=>x.id!==changedId);
-  if(!others.length){ changed.weight=100; return; }
-  const budget=Math.max(0,100-v);
+function scaleTo100(items){ if(!items.length) return;
+  const sum=items.reduce((a,x)=>a+clamp100(x.weight),0); let arr;
+  if(sum===0){const eq=r1(100/items.length); arr=items.map(()=>eq);} else arr=items.map(x=>r1(clamp100(x.weight)/sum*100));
+  const drift=r1(100-arr.reduce((a,b)=>a+b,0)); arr[arr.length-1]=r1(arr[arr.length-1]+drift);
+  items.forEach((x,i)=>x.weight=arr[i]); }
+function balanceGroup(items,changedId){ const changed=items.find(x=>x.id===changedId); if(!changed) return;
+  const v=clamp100(changed.weight); changed.weight=v; const others=items.filter(x=>x.id!==changedId);
+  if(!others.length){changed.weight=100;return;} const budget=Math.max(0,100-v);
   const so=others.reduce((a,x)=>a+clamp100(x.weight),0);
-  let arr = so===0 ? others.map(()=>budget/others.length)
-                   : others.map(x=>clamp100(x.weight)/so*budget);
-  arr=arr.map(r1);
-  const drift=r1(budget-arr.reduce((a,b)=>a+b,0));
-  arr[arr.length-1]=r1(arr[arr.length-1]+drift);
-  others.forEach((x,i)=>x.weight=arr[i]);
+  let arr=so===0?others.map(()=>budget/others.length):others.map(x=>clamp100(x.weight)/so*budget);
+  arr=arr.map(r1); const drift=r1(budget-arr.reduce((a,b)=>a+b,0)); arr[arr.length-1]=r1(arr[arr.length-1]+drift);
+  others.forEach((x,i)=>x.weight=arr[i]); }
+function normalizeAllGroups(){ scaleTo100(state.sections); state.sections.forEach(s=>scaleTo100(s.metrics)); }
+function snapshotOf(st){ return clone({cap:st.cap,thresholds:st.thresholds,sections:st.sections,months:st.months}); }
+function isDirty(){ return JSON.stringify(snapshotOf(state))!==JSON.stringify(state.savedSnapshot); }
+function fmtv(v){ return (v===""||v===null||v===undefined)?"—":String(v); }
+function computeChanges(prev,cur){
+  const ch=[]; const curSnap=snapshotOf(cur);
+  const prevSecs=new Map(), curSecs=new Map();
+  (prev?prev.sections:[]).forEach(s=>prevSecs.set(s.id,s));
+  curSnap.sections.forEach(s=>curSecs.set(s.id,s));
+  curSnap.sections.forEach(s=>{ const ps=prevSecs.get(s.id);
+    if(!ps){ ch.push("Added category: "+s.name); return; }
+    if(ps.name!==s.name) ch.push('Category renamed: "'+ps.name+'" to "'+s.name+'"');
+    if(String(ps.weight)!==String(s.weight)) ch.push(s.name+": category weight "+fmtv(ps.weight)+"% to "+fmtv(s.weight)+"%");
+    const pm=new Map(); ps.metrics.forEach(m=>pm.set(m.id,m));
+    s.metrics.forEach(m=>{ const p=pm.get(m.id);
+      if(!p){ ch.push(s.name+": added metric "+m.name); return; }
+      if(p.name!==m.name) ch.push(s.name+': metric renamed "'+p.name+'" to "'+m.name+'"');
+      if(String(p.weight)!==String(m.weight)) ch.push(s.name+" / "+m.name+": weight "+fmtv(p.weight)+"% to "+fmtv(m.weight)+"%");
+      if(p.dir!==m.dir) ch.push(s.name+" / "+m.name+": direction "+p.dir+" to "+m.dir);
+    });
+    const cm=new Map(); s.metrics.forEach(m=>cm.set(m.id,m));
+    ps.metrics.forEach(m=>{ if(!cm.get(m.id)) ch.push(s.name+": removed metric "+m.name); });
+  });
+  prevSecs.forEach((s,id)=>{ if(!curSecs.get(id)) ch.push("Removed category: "+s.name); });
+  const mkeys=new Set(Object.keys(prev?prev.months:{}).concat(Object.keys(curSnap.months)));
+  mkeys.forEach(mk=>{
+    const pmo=prev&&prev.months[mk]?prev.months[mk].metrics:{}; const cmo=curSnap.months[mk]?curSnap.months[mk].metrics:{};
+    const lbl=ymLabel(mk);
+    cur.sections.forEach(s=>s.metrics.forEach(mt=>{
+      const p=pmo[mt.id]||blankVal(); const c=cmo[mt.id]||blankVal();
+      if(String(p.target==null?"":p.target)!==String(c.target==null?"":c.target)) ch.push(lbl+" / "+mt.name+": target "+fmtv(p.target)+" to "+fmtv(c.target));
+      if(String(p.actual==null?"":p.actual)!==String(c.actual==null?"":c.actual)) ch.push(lbl+" / "+mt.name+": actual "+fmtv(p.actual)+" to "+fmtv(c.actual));
+      if(String(p.note==null?"":p.note)!==String(c.note==null?"":c.note)) ch.push(lbl+" / "+mt.name+": note "+(p.note?"updated":"added"));
+    }));
+  });
+  if(prev){ if(String(prev.cap)!==String(cur.cap)) ch.push("Attainment cap "+prev.cap+" to "+cur.cap);
+    ["exceeding","meeting","below"].forEach(k=>{ if(String(prev.thresholds[k])!==String(cur.thresholds[k]))
+      ch.push("Rating threshold "+k+" "+(prev.thresholds[k]*100)+"% to "+(cur.thresholds[k]*100)+"%"); }); }
+  return ch;
 }
-function normalizeAllGroups(){
-  scaleTo100(state.sections);
-  state.sections.forEach(s=>scaleTo100(s.metrics));
-}
-
-/* ---------- storage ---------- */
 let saveTimer=null;
-function persist(){
-  const str=JSON.stringify(state);
+function persist(){ const str=JSON.stringify(state);
   try{ if(window.storage&&window.storage.set) window.storage.set(STORE_KEY,str,false); }catch(e){}
-  try{ localStorage.setItem(STORE_KEY,str); }catch(e){}
-}
+  try{ localStorage.setItem(STORE_KEY,str); }catch(e){} }
 function queueSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(persist,300); }
 async function loadSaved(){
-  try{ if(window.storage&&window.storage.get){ const r=await window.storage.get(STORE_KEY,false);
-    if(r&&r.value) return JSON.parse(r.value); } }catch(e){}
-  try{ const s=localStorage.getItem(STORE_KEY); if(s) return JSON.parse(s); }catch(e){}
-  return null;
+  try{ if(window.storage&&window.storage.get){ const r=await window.storage.get(STORE_KEY,false); if(r&&r.value) return JSON.parse(r.value); } }catch(e){}
+  try{ const s=localStorage.getItem(STORE_KEY); if(s) return JSON.parse(s); }catch(e){} return null;
 }
-
-/* ---------- build DOM ---------- */
 const $=s=>document.querySelector(s);
 const el=(t,c,txt)=>{const e=document.createElement(t); if(c)e.className=c; if(txt!=null)e.textContent=txt; return e;};
-
-function buildPeriods(){
-  const box=$("#periods"); box.innerHTML="";
-  PERIODS.forEach(([k,lbl])=>{
-    const b=el("button","ptab"+(state.period===k?" active":""),lbl);
-    b.onclick=()=>{ state.period=k; queueSave(); render(); };
-    box.appendChild(b);
+const ICON={trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
+  note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>'};
+function buildViews(){ const box=$("#views"); box.innerHTML="";
+  [["scorecard","Scorecard"],["review","Review"],["history","History"]].forEach(([k,l])=>{
+    const b=el("button","vtab"+(view===k?" active":""),(k==="history"&&state.history.length)?l+" ("+state.history.length+")":l);
+    b.onclick=()=>{ view=k; render(); }; box.appendChild(b); }); }
+function buildPeriodNav(){
+  const box=$("#periodNav"); if(!box) return; box.innerHTML="";
+  const type=state.periodType||"month"; const year=state.year||curYear();
+  // Month / Quarter segmented toggle
+  const seg=el("div","seg");
+  ["month","quarter"].forEach(tp=>{
+    const b=el("button",type===tp?"on":"",tp==="month"?"Month":"Quarter");
+    b.onclick=()=>{ if(state.periodType===tp) return;
+      const idx=pIndex(CM());
+      let n = tp==="quarter" ? (isQ(CM())?idx:Math.ceil(idx/3)) : (isQ(CM())?(idx-1)*3+1:idx);
+      state.periodType=tp; gotoPeriod(keyFor(state.year,tp,n)); };
+    seg.appendChild(b);
   });
+  box.appendChild(seg);
+  // Year stepper
+  const yr=el("div","yr");
+  const yprev=el("button","mn-btn"); yprev.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>'; yprev.title="Previous year";
+  const ylab=el("span","ylabel",String(year));
+  const ynext=el("button","mn-btn"); ynext.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>'; ynext.title="Next year";
+  yprev.onclick=()=>{ state.year=year-1; gotoPeriod(keyFor(state.year,type,pIndex(CM()))); };
+  ynext.onclick=()=>{ state.year=year+1; gotoPeriod(keyFor(state.year,type,pIndex(CM()))); };
+  yr.appendChild(yprev); yr.appendChild(ylab); yr.appendChild(ynext); box.appendChild(yr);
+  // Period dropdown (months of year, or quarters)
+  const sel=el("select","month-sel"); sel.setAttribute("aria-label","Period");
+  const count = type==="quarter"?4:12;
+  for(let n=1;n<=count;n++){ const key=keyFor(year,type,n);
+    const isNow = key===curKey(type);
+    const o=el("option",null, ymLabel(key)+(isNow?"  •  now":"")+(state.months[key]?"":"  (new)"));
+    o.value=key; if(key===CM()) o.selected=true; sel.appendChild(o); }
+  sel.onchange=e=>gotoPeriod(e.target.value);
+  box.appendChild(sel);
+  // Today button
+  const today=el("button","mini-btn"+(CM()===curKey(type)?" now":"")); today.textContent="Today";
+  today.title="Jump to the current "+type; today.onclick=()=>{ state.year=curYear(); gotoPeriod(curKey(type)); };
+  box.appendChild(today);
+  // Remove current period
+  const del=el("button","mn-btn"); del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>'; del.title="Remove this period's data";
+  del.onclick=()=>{ const ks=Object.keys(state.months); if(ks.length<=1){ toast("Keep at least one period"); return; }
+    uiConfirm("Remove "+ymLabel(CM())+" and its data?",()=>{ delete state.months[CM()];
+      const rest=Object.keys(state.months).sort(); state.currentMonth=rest[rest.length-1]; state.periodType=pType(state.currentMonth); state.year=pYear(state.currentMonth);
+      afterEdit(); render(); toast("Period removed"); }); };
+  box.appendChild(del);
+  // today pill
+  const tp=$("#todayPill"); if(tp){ const d=new Date();
+    tp.innerHTML="Today: <b>"+d.toLocaleDateString([], {month:"short",day:"numeric",year:"numeric"})+"</b>"; }
 }
-
-function iconTrash(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>';}
-function iconPlus(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>';}
-
-function buildSection(sec){
-  const card=el("div","card section");
-
-  // head
+function updateSaveBar(){ const d=isDirty(); const ind=$("#dirtyInd");
+  ind.className="dirty-ind "+(d?"dirty":"clean"); ind.innerHTML='<span class="d"></span>'+(d?"Unsaved changes":"All changes saved");
+  $("#btnSave").disabled=!d; }
+function afterEdit(){ queueSave(); updateSaveBar(); }
+function renderScorecard(main){
+  const mk=CM(); const sc=overallScore(mk); const r=ratingOf(sc);
+  const hero=el("section","hero");
+  const scoreCard=el("div","card score-card");
+  scoreCard.innerHTML='<div><div class="eyebrow">Overall CEO Score · '+ymLabel(mk)+'</div>'+
+    '<div class="score-big'+(sc===null?" empty":"")+'">'+(sc===null?"—":(sc*100).toFixed(1)+'<small>%</small>')+'</div>'+
+    '<span class="rating-chip chip-'+r.key+'"><span class="dot"></span>'+r.label+'</span></div>'+
+    '<div class="mini-stats"><div class="stat"><div class="k">On-target line</div><div class="v tnum">100%</div></div>'+
+    '<div class="stat"><div class="k">Metrics scored</div><div class="v tnum">'+state.sections.reduce((a,s)=>a+s.metrics.filter(m=>attainment(m,mk)!==null).length,0)+'</div></div></div>';
+  hero.appendChild(scoreCard);
+  const bandCard=el("div","card band-card"); const t=state.thresholds,cap=state.cap;
+  const f=t.below/cap*100,be=(t.meeting-t.below)/cap*100,me=(t.exceeding-t.meeting)/cap*100,ex=(cap-t.exceeding)/cap*100;
+  const secSum=state.sections.reduce((a,s)=>a+(Math.max(0,num(s.weight)||0)),0); const okS=Math.abs(secSum-100)<0.5;
+  const posv=sc===null?0:Math.min(sc,cap)/cap*100;
+  bandCard.innerHTML='<div class="band-head"><div><div class="band-title">Where the score lands</div>'+
+    '<div class="band-sub">Zones are your rating thresholds. Marker = current overall score.</div></div>'+
+    (okS?'<span class="okpill">weights balanced</span>':'<span class="warnpill">category weights not 100% (auto-normalized)</span>')+'</div>'+
+    '<div class="band-wrap"><div class="band"><div class="zone z-fail" style="width:'+f+'%"></div><div class="zone z-below" style="width:'+be+'%"></div>'+
+    '<div class="zone z-meet" style="width:'+me+'%"></div><div class="zone z-exceed" style="width:'+ex+'%"></div></div>'+
+    '<div class="marker" style="left:'+posv+'%;opacity:'+(sc===null?.25:1)+'"></div>'+
+    '<div class="zlabels"><span style="width:'+f+'%">Not Meeting</span><span style="width:'+be+'%">Below</span>'+
+    '<span style="width:'+me+'%">Meeting</span><span style="width:'+ex+'%">Exceeding</span></div></div>'+
+    '<div class="mini-stats"><div class="stat"><div class="k">Category weights total</div><div class="v tnum">'+(Math.round(secSum*10)/10)+'%'+(okS?' <span class="okpill">ok</span>':' <span class="warnpill">!</span>')+'</div></div>'+
+    '<div class="stat"><div class="k">Attainment cap</div><div class="v tnum">'+Math.round(cap*100)+'%</div></div>'+
+    '<div class="stat"><div class="k">Categories</div><div class="v tnum">'+state.sections.length+'</div></div></div>';
+  hero.appendChild(bandCard); main.appendChild(hero);
+  const wrap=el("div","sections");
+  state.sections.forEach(sec=> wrap.appendChild(buildSectionCard(sec)));
+  main.appendChild(wrap);
+  const addBtn=el("button","btn primary add-section"); addBtn.innerHTML=ICON.plus+'Add category';
+  addBtn.onclick=()=>{ state.sections.push({id:nid(),name:"New category",weight:0,metrics:[]});
+    if(state.autoBalance){const n=state.sections.length; state.sections.forEach(s=>s.weight=r1(100/n)); scaleTo100(state.sections);}
+    Object.keys(state.months).forEach(k=>ensureMonth(k)); afterEdit(); render(); window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}); };
+  main.appendChild(addBtn);
+  main.appendChild(buildSignoffCard());
+  const note=el("p","foot-note");
+  note.innerHTML='Set <b>targets</b> and <b>actuals</b> for <b>'+ymLabel(mk)+'</b>. Add a <b>plan note</b> to any metric with the pencil. Changes only enter the <b>History</b> log when you hit <b>Save version</b> — add a reason first for mid-month KPI changes.';
+  main.appendChild(note);
+}
+function buildSectionCard(sec){
+  const mk=CM(); const card=el("div","card section");
   const head=el("div","sec-head");
   const name=el("input","sec-name"); name.value=sec.name; name.setAttribute("aria-label","Category name");
-  name.oninput=()=>{ sec.name=name.value; queueSave(); };
-  head.appendChild(name);
-
+  name.oninput=()=>{ sec.name=name.value; afterEdit(); }; head.appendChild(name);
   const meta=el("div","sec-meta");
-  const wf=el("div","wfield");
-  wf.appendChild(el("label",null,"Weight"));
-  const wi=el("input","w-input"); wi.type="number"; wi.step="1"; wi.min="0"; wi.value=sec.weight;
-  wi.setAttribute("aria-label","Category weight %");
-  wi.oninput=()=>{ sec.weight=wi.value; queueSave(); recompute(); };
-  wi.onchange=()=>{ if(state.autoBalance){ balanceGroup(state.sections,sec.id); queueSave(); render(); } };
+  const wf=el("div","wfield"); wf.appendChild(el("label",null,"Weight"));
+  const wi=el("input","w-input"); wi.type="number"; wi.step="1"; wi.min="0"; wi.value=sec.weight; wi.setAttribute("aria-label","Category weight %");
+  wi.oninput=()=>{ sec.weight=wi.value; afterEdit(); recomputeLive(); };
+  wi.onchange=()=>{ if(state.autoBalance){ balanceGroup(state.sections,sec.id); afterEdit(); render(); } };
   wf.appendChild(wi); wf.appendChild(el("span","pct","%")); meta.appendChild(wf);
-
-  const scoreEl=el("div","sec-score"); scoreEl.dataset.secscore=sec.id;
-  meta.appendChild(scoreEl);
-
-  const del=el("button","rm"); del.innerHTML=iconTrash(); del.title="Remove category";
-  del.onclick=()=>{ if(confirm("Remove the “"+sec.name+"” category and its metrics?")){
-    state.sections=state.sections.filter(s=>s.id!==sec.id);
-    if(state.autoBalance) scaleTo100(state.sections); queueSave(); render(); toast("Category removed"); } };
-  meta.appendChild(del);
-  head.appendChild(meta);
-  card.appendChild(head);
-
-  // grid
+  const scoreEl=el("div","sec-score"); scoreEl.dataset.secscore=sec.id; meta.appendChild(scoreEl);
+  const del=el("button","iconbtn rm"); del.innerHTML=ICON.trash; del.title="Remove category";
+  del.onclick=()=>uiConfirm('Remove the "'+sec.name+'" category and its metrics?',()=>{
+    state.sections=state.sections.filter(s=>s.id!==sec.id); if(state.autoBalance) scaleTo100(state.sections);
+    afterEdit(); render(); toast("Category removed"); });
+  meta.appendChild(del); head.appendChild(meta); card.appendChild(head);
   const scroll=el("div","grid-scroll"); const inner=el("div","grid-inner");
   const gh=el("div","grid-head");
-  ["Metric","Dir","Unit","Weight","Target","Actual","Attain",""].forEach((h,i)=>{
-    const s=el("span",(i>=3&&i<=6)?"r":(i===1||i===2?"c":""),h); gh.appendChild(s);
-  });
+  ["Metric","Dir","Unit","Weight","Target","Actual","Attain","",""].forEach((h,i)=>{ gh.appendChild(el("span",(i>=3&&i<=6)?"r":(i===1||i===2?"c":""),h)); });
   inner.appendChild(gh);
-
-  sec.metrics.forEach(m=> inner.appendChild(buildMetricRow(sec,m)));
+  sec.metrics.forEach(m=> inner.appendChild(buildMetric(sec,m,mk)));
   scroll.appendChild(inner); card.appendChild(scroll);
-
-  // foot
   const foot=el("div","sec-foot");
-  const addBlank=el("button","mini-btn"); addBlank.innerHTML=iconPlus()+"<span>Add metric</span>";
-  addBlank.onclick=()=>{ sec.metrics.push(makeMetric("New metric","H","%",0,"", ""));
-    if(state.autoBalance){ const n=sec.metrics.length; sec.metrics.forEach(m=>m.weight=r1(100/n)); scaleTo100(sec.metrics);} queueSave(); render(); };
+  const addBlank=el("button","mini-btn"); addBlank.innerHTML=ICON.plus+"<span>Add metric</span>";
+  addBlank.onclick=()=>{ const m={id:nid(),name:"New metric",dir:"H",unit:"%",weight:0,formula:""}; sec.metrics.push(m);
+    Object.keys(state.months).forEach(k=>ensureMonth(k));
+    if(state.autoBalance){const n=sec.metrics.length; sec.metrics.forEach(x=>x.weight=r1(100/n)); scaleTo100(sec.metrics);}
+    afterEdit(); render(); };
   foot.appendChild(addBlank);
-
   const lib=el("select","lib");
-  lib.innerHTML='<option value="">+ Add from library…</option>'+
-    Object.keys(LIBRARY).map(cat=>'<optgroup label="'+cat+'">'+
-      LIBRARY[cat].map((x,i)=>'<option value="'+cat+'|'+i+'">'+x[0]+'</option>').join("")+'</optgroup>').join("");
-  lib.onchange=()=>{ if(!lib.value) return; const [cat,i]=lib.value.split("|"); const x=LIBRARY[cat][+i];
-    sec.metrics.push(makeMetric(x[0],x[1],x[2],0,"",x[3]));
-    if(state.autoBalance){ const n=sec.metrics.length; sec.metrics.forEach(m=>m.weight=r1(100/n)); scaleTo100(sec.metrics);}
-    lib.value=""; queueSave(); render(); };
+  lib.innerHTML='<option value="">+ Add from library...</option>'+Object.keys(LIBRARY).map(cat=>'<optgroup label="'+cat+'">'+
+    LIBRARY[cat].map((x,i)=>'<option value="'+cat+'|'+i+'">'+x[0]+'</option>').join("")+'</optgroup>').join("");
+  lib.onchange=()=>{ if(!lib.value) return; const parts=lib.value.split("|"); const x=LIBRARY[parts[0]][+parts[1]];
+    const m={id:nid(),name:x[0],dir:x[1],unit:x[2],weight:0,formula:x[3]}; sec.metrics.push(m);
+    Object.keys(state.months).forEach(k=>ensureMonth(k));
+    if(state.autoBalance){const n=sec.metrics.length; sec.metrics.forEach(y=>y.weight=r1(100/n)); scaleTo100(sec.metrics);}
+    lib.value=""; afterEdit(); render(); };
   foot.appendChild(lib);
-
   const even=el("button","mini-btn"); even.textContent="Distribute weights evenly";
-  even.onclick=()=>{ const n=sec.metrics.length; if(!n) return;
-    sec.metrics.forEach(m=>m.weight=r1(100/n)); scaleTo100(sec.metrics); queueSave(); render(); };
+  even.onclick=()=>{ const n=sec.metrics.length; if(!n) return; sec.metrics.forEach(m=>m.weight=r1(100/n)); scaleTo100(sec.metrics); afterEdit(); render(); };
   foot.appendChild(even);
-
-  const wsum=el("div","wsum"); wsum.dataset.wsum=sec.id;
-  foot.appendChild(wsum);
+  const wsum=el("div","wsum"); wsum.dataset.wsum=sec.id; foot.appendChild(wsum);
   card.appendChild(foot);
   return card;
 }
-
-function buildMetricRow(sec,m){
+function buildMetric(sec,m,mk){
+  const val=mv(mk,m.id); const box=el("div","metric");
   const row=el("div","mrow");
-  // name + info
   const nw=el("div","m-name-wrap");
   const nm=el("input","m-name"); nm.value=m.name; nm.setAttribute("aria-label","Metric name");
-  nm.oninput=()=>{ m.name=nm.value; queueSave(); };
-  nw.appendChild(nm);
-  if(m.formula){ const info=el("div","info","i");
-    const tip=el("div","tip",m.formula); info.appendChild(tip); nw.appendChild(info); }
+  nm.oninput=()=>{ m.name=nm.value; afterEdit(); }; nw.appendChild(nm);
+  const info=el("div","info"+(m.formula?" has-formula":""),"i"); info.title="Formula — click to add / edit";
+  nw.appendChild(info);
   row.appendChild(nw);
-
-  // direction
   const dir=el("div","dir-toggle c");
   const bH=el("button",m.dir==="H"?"on":"","H"); bH.title="Higher is better";
   const bL=el("button",m.dir==="L"?"on":"","L"); bL.title="Lower is better";
-  bH.onclick=()=>{ m.dir="H"; bH.classList.add("on"); bL.classList.remove("on"); queueSave(); recompute(); };
-  bL.onclick=()=>{ m.dir="L"; bL.classList.add("on"); bH.classList.remove("on"); queueSave(); recompute(); };
+  bH.onclick=()=>{m.dir="H";bH.classList.add("on");bL.classList.remove("on");afterEdit();recomputeLive();};
+  bL.onclick=()=>{m.dir="L";bL.classList.add("on");bH.classList.remove("on");afterEdit();recomputeLive();};
   dir.appendChild(bH); dir.appendChild(bL); row.appendChild(dir);
-
-  // unit
-  const un=el("input","unit-input c"); un.value=m.unit; un.setAttribute("aria-label","Unit");
-  un.oninput=()=>{ m.unit=un.value; queueSave(); }; row.appendChild(un);
-
-  // weight
-  const w=el("input","num-input input-yellow"); w.type="number"; w.step="1"; w.min="0"; w.value=m.weight;
-  w.setAttribute("aria-label","Metric weight %");
-  w.oninput=()=>{ m.weight=w.value; queueSave(); recompute(); };
-  w.onchange=()=>{ if(state.autoBalance){ balanceGroup(sec.metrics,m.id); queueSave(); render(); } };
-  row.appendChild(w);
-
-  // target
-  const t=el("input","num-input input-yellow"); t.type="number"; t.step="any"; t.value=m.target;
-  t.setAttribute("aria-label","Target"); t.placeholder="—";
-  t.oninput=()=>{ m.target=t.value; queueSave(); recompute(); }; row.appendChild(t);
-
-  // actual (current period)
-  const a=el("input","num-input actual"); a.type="number"; a.step="any"; a.value=m.actuals[state.period];
-  a.setAttribute("aria-label","Actual"); a.placeholder="—";
-  a.oninput=()=>{ m.actuals[state.period]=a.value; queueSave(); recompute(); }; row.appendChild(a);
-
-  // attainment
+  const un=el("input","unit-input c"); un.value=m.unit; un.setAttribute("aria-label","Unit"); un.oninput=()=>{m.unit=un.value;afterEdit();}; row.appendChild(un);
+  const w=el("input","num-input yellow"); w.type="number"; w.step="1"; w.min="0"; w.value=m.weight; w.setAttribute("aria-label","Metric weight %");
+  w.oninput=()=>{m.weight=w.value;afterEdit();recomputeLive();};
+  w.onchange=()=>{ if(state.autoBalance){ balanceGroup(sec.metrics,m.id); afterEdit(); render(); } }; row.appendChild(w);
+  const tg=el("input","num-input yellow"); tg.type="number"; tg.step="any"; tg.value=val.target; tg.placeholder="—"; tg.setAttribute("aria-label","Target");
+  tg.oninput=()=>{val.target=tg.value;afterEdit();recomputeLive();}; row.appendChild(tg);
+  const ac=el("input","num-input actual"); ac.type="number"; ac.step="any"; ac.value=val.actual; ac.placeholder="—"; ac.setAttribute("aria-label","Actual");
+  ac.oninput=()=>{val.actual=ac.value;afterEdit();recomputeLive();}; row.appendChild(ac);
   const at=el("div","attain"); at.dataset.att=m.id; row.appendChild(at);
-
-  // remove
-  const rm=el("button","rm"); rm.innerHTML=iconTrash(); rm.title="Remove metric";
-  rm.onclick=()=>{ sec.metrics=sec.metrics.filter(x=>x.id!==m.id);
-    if(state.autoBalance) scaleTo100(sec.metrics); queueSave(); render(); };
-  row.appendChild(rm);
-  return row;
+  const noteBtn=el("button","iconbtn"+(val.note?" has-note":"")); noteBtn.innerHTML=ICON.note; noteBtn.title="Plan / how we'll hit it";
+  const rm=el("button","iconbtn rm"); rm.innerHTML=ICON.trash; rm.title="Remove metric";
+  rm.onclick=()=>{ sec.metrics=sec.metrics.filter(x=>x.id!==m.id); if(state.autoBalance) scaleTo100(sec.metrics); afterEdit(); render(); };
+  row.appendChild(noteBtn); row.appendChild(rm); box.appendChild(row);
+  const panel=el("div","mnote"+(val.note?" open":""));
+  const fld1=el("div","fld"); fld1.innerHTML='<div class="nl">Formula — how this metric is calculated</div>';
+  const fi=el("input","formula-input"); fi.value=m.formula||""; fi.placeholder="e.g. Deals won / qualified opportunities x 100";
+  fi.oninput=()=>{ m.formula=fi.value; info.classList.toggle("has-formula",!!fi.value.trim()); afterEdit(); };
+  fld1.appendChild(fi); panel.appendChild(fld1);
+  const fld2=el("div","fld"); fld2.innerHTML='<div class="nl">Plan — how we\'ll hit this in '+ymLabel(mk)+'</div>';
+  const ta=el("textarea"); ta.value=val.note; ta.placeholder="e.g. Launch 3 new subject-line A/B tests; tighten ICP...";
+  ta.oninput=()=>{ val.note=ta.value; noteBtn.classList.toggle("has-note",!!val.note.trim()); afterEdit(); };
+  fld2.appendChild(ta); panel.appendChild(fld2); box.appendChild(panel);
+  info.onclick=()=>{ panel.classList.add("open"); fi.focus(); };
+  noteBtn.onclick=()=>{ panel.classList.toggle("open"); if(panel.classList.contains("open")) ta.focus(); };
+  return box;
 }
-
-/* ---------- recompute (no rebuild) ---------- */
-function recompute(){
-  const p=state.period;
-  // per-metric attainment
+function recomputeLive(){
+  const mk=CM();
   state.sections.forEach(sec=>{
-    sec.metrics.forEach(m=>{
-      const cell=document.querySelector('[data-att="'+m.id+'"]'); if(!cell) return;
-      const at=attainment(m,p);
-      cell.textContent = at===null? "—" : pct(at);
-      cell.className="attain "+attClass(at);
-    });
-    // section score
-    const sc=sectionScore(sec,p);
-    const se=document.querySelector('[data-secscore="'+sec.id+'"]');
-    if(se) se.innerHTML = sc===null? '<small>—</small>' : (sc*100).toFixed(1)+'<small>%</small>';
-    // weight sum
+    sec.metrics.forEach(m=>{ const c=document.querySelector('[data-att="'+m.id+'"]'); if(!c) return;
+      const at=attainment(m,mk); c.textContent=at===null?"—":pct(at); c.className="attain "+attClass(at); });
+    const sc=sectionScore(sec,mk); const se=document.querySelector('[data-secscore="'+sec.id+'"]');
+    if(se) se.innerHTML=sc===null?'<small>—</small>':(sc*100).toFixed(1)+'<small>%</small>';
     const ws=document.querySelector('[data-wsum="'+sec.id+'"]');
-    if(ws){ const sum=sec.metrics.reduce((a,m)=>a+(Math.max(0,num(m.weight)||0)),0);
-      const ok=Math.abs(sum-100)<0.5;
-      ws.innerHTML='metric weights: <b style="color:'+(ok?'var(--exceed)':'var(--below)')+'">'+
-        (Math.round(sum*10)/10)+'%</b>'+(ok?' ✓':' — will be normalized'); }
+    if(ws){ const sum=sec.metrics.reduce((a,m)=>a+(Math.max(0,num(m.weight)||0)),0); const ok=Math.abs(sum-100)<0.5;
+      ws.innerHTML='metric weights: <b style="color:'+(ok?'var(--green)':'var(--amber)')+'">'+(Math.round(sum*10)/10)+'%</b>'+(ok?' ok':' — normalized'); }
   });
-  // overall
-  const ov=overallScore(p);
-  const big=$("#scoreBig");
-  if(ov===null){ big.textContent="—"; big.classList.add("empty"); }
-  else{ big.classList.remove("empty");
-    big.innerHTML=(ov*100).toFixed(1)+'<small>%</small>'; }
-  $("#periodLabel").textContent=PERIODS.find(p=>p[0]===state.period)[1];
-  // rating
-  const r=ratingOf(ov);
-  $("#ratingChip").innerHTML='<span class="rating-chip chip-'+r.key+'"><span class="dot"></span>'+r.label+'</span>';
-  // marker
-  const marker=$("#marker");
-  const posv = ov===null?0:Math.min(ov,state.cap)/state.cap*100;
-  marker.style.left=posv+"%"; marker.style.opacity=ov===null?0.25:1;
-  // section weight health
-  const secSum=state.sections.reduce((a,s)=>a+(Math.max(0,num(s.weight)||0)),0);
-  const okS=Math.abs(secSum-100)<0.5;
-  $("#secWeightSum").innerHTML=(Math.round(secSum*10)/10)+'% '+
-    (okS?'<span class="okpill">✓</span>':'<span class="warnpill">⚠ normalized</span>');
-  $("#weightHealth").innerHTML = okS
-    ? '<span class="okpill">weights balanced</span>'
-    : '<span class="warnpill">category weights ≠ 100% (auto-normalized)</span>';
-  // counts
-  $("#secCount").textContent=state.sections.length;
-  const mc=state.sections.reduce((a,s)=>a+s.metrics.filter(m=>attainment(m,p)!==null).length,0);
-  $("#metricCount").textContent=mc;
-  $("#capStat").textContent=Math.round(state.cap*100)+"%";
 }
-
-function buildBand(){
-  const band=$("#band"); const t=state.thresholds; const cap=state.cap;
-  const f=t.below/cap*100, be=(t.meeting-t.below)/cap*100, me=(t.exceeding-t.meeting)/cap*100, ex=(cap-t.exceeding)/cap*100;
-  band.innerHTML="";
-  [["z-fail",f],["z-below",be],["z-meet",me],["z-exceed",ex]].forEach(([c,w])=>{
-    const z=el("div","zone "+c); z.style.width=Math.max(0,w)+"%"; band.appendChild(z); });
-  const zl=$("#zlabels"); zl.innerHTML="";
-  [["Not Meeting",f],["Below",be],["Meeting",me],["Exceeding",ex]].forEach(([lbl,w])=>{
-    const s=el("span",null,lbl); s.style.width=Math.max(0,w)+"%"; zl.appendChild(s); });
+function renderReview(main){
+  const mk=CM(); const sc=overallScore(mk); const r=ratingOf(sc);
+  let g=0,y=0,rr=0,na=0;
+  state.sections.forEach(s=>s.metrics.forEach(m=>{const k=rag(attainment(m,mk)); if(k==="g")g++;else if(k==="y")y++;else if(k==="r")rr++;else na++;}));
+  const summ=el("section","rev-summary");
+  const oc=el("div","card rev-kpi "+(sc===null?"na":rag(sc)));
+  oc.innerHTML='<div class="n">'+(sc===null?"—":(sc*100).toFixed(1)+"%")+'</div><div class="l">Overall · '+ymLabel(mk)+' — '+r.label+'</div>';
+  summ.appendChild(oc);
+  [["g",g,"On / above target"],["y",y,"Below target"],["r",rr,"Missing target"]].forEach(a=>{
+    const d=el("div","card rev-kpi "+a[0]); d.innerHTML='<div class="n">'+a[1]+'</div><div class="l">'+a[2]+'</div>'; summ.appendChild(d); });
+  main.appendChild(summ);
+  { const so=signoffFor(mk); const names=(state.signatories&&state.signatories.length)?state.signatories:["Deji","Miles"];
+    const row=el("div","card rev-signoff"); let html='<span class="lbl">Sign-off:</span>';
+    names.forEach(n=>{ const rec=so[n]; const stale=signStale(rec,mk);
+      const cls=rec?(stale?"st-y":"st-g"):"st-na"; const txt=rec?(stale?"data changed":"confirmed"):"awaiting";
+      html+='<span class="statuspill '+cls+'"><span class="dot"></span>'+n+' — '+txt+'</span>'; });
+    row.innerHTML=html; main.appendChild(row); }
+  state.sections.forEach(sec=>{
+    const ssc=sectionScore(sec,mk); const card=el("div","card rev-sec");
+    const h=el("div","rev-sec-head"); h.innerHTML='<h3>'+sec.name+'</h3><span class="pct">weight '+fmtv(sec.weight)+'%</span>'+
+      '<span class="rev-sec-score" style="color:'+ragColor(rag(ssc))+'">'+(ssc===null?"—":(ssc*100).toFixed(1)+"%")+'</span>';
+    card.appendChild(h);
+    const head=el("div","rev-head"); ["Metric","Target","Actual","Attain","Status"].forEach((tx,i)=>head.appendChild(el("span",i>=1&&i<=3?"r":"",tx)));
+    card.appendChild(head);
+    sec.metrics.forEach(m=>{ const v=mv(mk,m.id); const at=attainment(m,mk); const k=rag(at);
+      const row=el("div","rev-row");
+      const lbl=el("div","lbl"); lbl.textContent=m.name;
+      if(v.note){ const p=el("span","plan"); p.textContent="Plan: "+v.note; lbl.appendChild(p); }
+      row.appendChild(lbl);
+      row.appendChild(el("div","v"+(num(v.target)===null?" muted":""),fmtv(v.target)));
+      row.appendChild(el("div","v"+(num(v.actual)===null?" muted":""),fmtv(v.actual)));
+      row.appendChild(el("div","v"+(at===null?" muted":""),at===null?"—":pct(at)));
+      const st=el("div"); st.innerHTML='<span class="statuspill st-'+k+'"><span class="dot"></span>'+RAG_LABEL[k]+'</span>'; row.appendChild(st);
+      card.appendChild(row);
+    });
+    main.appendChild(card);
+  });
 }
+function renderHistory(main){
+  if(!state.history.length){ const e=el("div","card empty-state");
+    e.innerHTML='<h3>No saved versions yet</h3><div>Make changes on the Scorecard, add a reason, and hit <b>Save version</b>. Each save is logged here with what changed and why.</div>';
+    main.appendChild(e); return; }
+  const box=el("div","hist");
+  state.history.forEach(h=>{
+    const card=el("div","card hentry"); const top=el("div","hentry-top"); const dt=new Date(h.ts);
+    top.innerHTML='<span class="htime">'+dt.toLocaleString([], {year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})+'</span>'+
+      '<span class="hmonth">'+ymLabel(h.month)+'</span>';
+    if(h.type==="signoff"){
+      card.appendChild(top);
+      const reason=el("div","hreason"); reason.textContent="\u270D "+(h.reason||"Signed off"); card.appendChild(reason);
+      if(h.sig){ const img=el("img","hsig"); img.src=h.sig; img.alt="signature"; card.appendChild(img); }
+      box.appendChild(card); return;
+    }
+    const restore=el("button","btn ghost hrestore","Restore this version");
+    restore.onclick=()=>uiConfirm("Restore this saved version? Current unsaved edits will be replaced.",()=>{
+      state.sections=clone(h.snapshot.sections); state.months=clone(h.snapshot.months);
+      state.cap=h.snapshot.cap; state.thresholds=clone(h.snapshot.thresholds);
+      if(!state.months[state.currentMonth]) state.currentMonth=Object.keys(state.months).sort()[0];
+      state.savedSnapshot=snapshotOf(state); persist(); render(); toast("Version restored"); });
+    top.appendChild(restore); card.appendChild(top);
+    const reason=el("div","hreason"+(h.reason?"":" none")); reason.textContent=h.reason||"No reason given"; card.appendChild(reason);
+    if(h.changes&&h.changes.length){ const ul=el("ul","hchanges");
+      h.changes.slice(0,40).forEach(c=>ul.appendChild(el("li",null,c)));
+      if(h.changes.length>40) ul.appendChild(el("li",null,"...and "+(h.changes.length-40)+" more"));
+      card.appendChild(ul); }
+    box.appendChild(card);
+  });
+  main.appendChild(box);
+}
+/* ---------- sign-off & signatures ---------- */
+function signoffFor(key){ if(!state.signoffs) state.signoffs={}; if(!state.signoffs[key]) state.signoffs[key]={}; return state.signoffs[key]; }
+function periodHash(key){ const mo=state.months[key]; if(!mo) return ""; const parts=[];
+  state.sections.forEach(s=>s.metrics.forEach(m=>{ const v=mo.metrics[m.id]||{}; parts.push(m.id+":"+(v.target==null?"":v.target)+":"+(v.actual==null?"":v.actual)); })); return parts.join("|"); }
+function signStale(rec,key){ return !!(rec && rec.hash!==undefined && rec.hash!==periodHash(key)); }
+function buildSignoffCard(){
+  const key=CM(); const so=signoffFor(key); const names=(state.signatories&&state.signatories.length)?state.signatories:["Deji","Miles"];
+  const card=el("div","card signoff");
+  const head=el("div","signoff-head");
+  head.innerHTML='<div><h3>Sign-off — '+ymLabel(key)+'</h3><div class="signoff-sub">Both leads confirm these targets & results. If a number changes after signing, the signature is flagged for re-signing.</div></div>';
+  card.appendChild(head);
+  const grid=el("div","signoff-grid"); let allSigned=true, anyStale=false;
+  names.forEach(name=>{
+    const rec=so[name]; const stale=signStale(rec,key); if(stale) anyStale=true; if(!rec) allSigned=false;
+    const block=el("div","signer"+(rec?(stale?" stale":" done"):""));
+    const top=el("div","signer-top");
+    top.innerHTML='<span class="signer-name">'+name+'</span>'+
+      (rec?('<span class="signer-status '+(stale?"warn":"ok")+'">'+(stale?"signed — data changed":"confirmed")+'</span>')
+          :'<span class="signer-status wait">awaiting signature</span>');
+    block.appendChild(top);
+    if(rec){ const img=el("img","sig-img"); img.src=rec.img; img.alt=name+" signature"; block.appendChild(img);
+      const meta=el("div","signer-meta"); meta.textContent="Signed "+new Date(rec.ts).toLocaleString([], {month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"}); block.appendChild(meta);
+      const acts=el("div","signer-actions");
+      if(stale){ const re=el("button","btn brand","Re-sign"); re.onclick=()=>openSig(name); acts.appendChild(re); }
+      const rm=el("button","mini-btn","Remove"); rm.onclick=()=>uiConfirm("Remove "+name+"'s signature for "+ymLabel(key)+"?",()=>{ delete so[name]; queueSave(); render(); });
+      acts.appendChild(rm); block.appendChild(acts);
+    } else {
+      const acts=el("div","signer-actions");
+      const sign=el("button","btn brand"); sign.innerHTML='&#9997; '+name+' — Sign'; sign.onclick=()=>openSig(name); acts.appendChild(sign);
+      if(state.savedSignatures&&state.savedSignatures[name]){ const prev=el("button","mini-btn","Use previous"); prev.title="Sign instantly with "+name+"'s saved signature"; prev.onclick=()=>applySignature(name,state.savedSignatures[name]); acts.appendChild(prev); }
+      block.appendChild(acts);
+    }
+    grid.appendChild(block);
+  });
+  card.appendChild(grid);
+  const foot=el("div","signoff-foot");
+  if(allSigned&&!anyStale){ foot.className="signoff-foot ok"; foot.innerHTML='<span class="dot"></span> Fully signed off — '+names.join(" & ")+' confirmed '+ymLabel(key)+'.'; }
+  else if(anyStale){ foot.className="signoff-foot warn"; foot.textContent="Numbers changed after signing — the flagged signature(s) need re-signing."; }
+  else { const waiting=names.filter(n=>!so[n]); foot.className="signoff-foot wait"; foot.textContent="Awaiting sign-off from "+waiting.join(" & ")+"."; }
+  card.appendChild(foot);
+  return card;
+}
+let sigSigner=null, sigCtx=null, sigDrawing=false, sigHasInk=false, sigLast=null;
+function openSig(name){ sigSigner=name; $("#sigTitle").textContent=name+" — sign off on "+ymLabel(CM());
+  $("#sigPrev").style.display=(state.savedSignatures&&state.savedSignatures[name])?"":"none";
+  $("#sigPop").classList.add("open"); setupCanvas(); }
+function closeSig(){ $("#sigPop").classList.remove("open"); sigSigner=null; }
+function setupCanvas(){ const c=$("#sigCanvas"); const dpr=window.devicePixelRatio||1; const rect=c.getBoundingClientRect();
+  c.width=Math.round(rect.width*dpr); c.height=Math.round(rect.height*dpr); sigCtx=c.getContext("2d"); sigCtx.scale(dpr,dpr);
+  sigCtx.lineWidth=2.2; sigCtx.lineCap="round"; sigCtx.lineJoin="round"; sigCtx.strokeStyle="#101B2D"; sigCtx.clearRect(0,0,rect.width,rect.height); sigHasInk=false; }
+function sigPos(e){ const c=$("#sigCanvas"); const r=c.getBoundingClientRect(); const p=e.touches?e.touches[0]:e; return {x:p.clientX-r.left,y:p.clientY-r.top}; }
+function sigStart(e){ e.preventDefault(); sigDrawing=true; sigLast=sigPos(e); }
+function sigMove(e){ if(!sigDrawing) return; e.preventDefault(); const p=sigPos(e); sigCtx.beginPath(); sigCtx.moveTo(sigLast.x,sigLast.y); sigCtx.lineTo(p.x,p.y); sigCtx.stroke(); sigLast=p; sigHasInk=true; }
+function sigEnd(){ sigDrawing=false; }
+function applySignature(name,img){ const key=CM(); const so=signoffFor(key);
+  so[name]={img:img,ts:Date.now(),hash:periodHash(key)};
+  if(!state.savedSignatures) state.savedSignatures={}; state.savedSignatures[name]=img;
+  state.history.unshift({id:nid(),ts:Date.now(),month:key,reason:name+" signed off on "+ymLabel(key),changes:[],type:"signoff",sig:img});
+  queueSave(); closeSig(); render(); toast(name+" signed off on "+ymLabel(key)); }
 
 function render(){
-  const ab=$("#autoBalance"); if(ab) ab.checked=!!state.autoBalance;
-  buildPeriods();
-  const wrap=$("#sections"); wrap.innerHTML="";
-  state.sections.forEach(sec=> wrap.appendChild(buildSection(sec)));
-  buildBand();
-  recompute();
+  $("#autoBalance").checked=!!state.autoBalance;
+  buildViews(); buildPeriodNav(); updateSaveBar();
+  const main=$("#main"); main.innerHTML="";
+  if(view==="scorecard"){ renderScorecard(main); recomputeLive(); }
+  else if(view==="review") renderReview(main);
+  else renderHistory(main);
 }
-
-/* ---------- toast ---------- */
 let tt=null;
-function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("show");
-  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"),2200); }
-
-/* ---------- actions ---------- */
-$("#btnAddSection").onclick=()=>{ state.sections.push({id:nid(),name:"New category",weight:0,metrics:[]});
-  if(state.autoBalance){ const n=state.sections.length; state.sections.forEach(s=>s.weight=r1(100/n)); scaleTo100(state.sections);}
-  queueSave(); render(); window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}); };
-
-$("#btnExport").onclick=()=>{
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob); const a=document.createElement("a");
-  a.href=url; a.download="mailmend-scorecard-"+new Date().toISOString().slice(0,10)+".json";
-  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast("Exported JSON backup");
+function toast(msg){ const e=$("#toast"); e.textContent=msg; e.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove("show"),2200); }
+$("#btnSave").onclick=()=>{
+  if(!isDirty()){ toast("No changes to save"); return; }
+  const snap=snapshotOf(state); const changes=computeChanges(state.savedSnapshot,state); const reason=$("#reason").value.trim();
+  state.history.unshift({id:nid(),ts:Date.now(),month:CM(),reason:reason,changes:changes.length?changes:["(no field-level changes)"],snapshot:snap});
+  state.savedSnapshot=snap; $("#reason").value=""; persist(); updateSaveBar(); buildViews(); toast("Saved — logged to History");
 };
+$("#reason").addEventListener("keydown",e=>{ if(e.key==="Enter"&&!$("#btnSave").disabled) $("#btnSave").click(); });
+$("#btnExport").onclick=()=>{ const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="mailmend-scorecard-"+ymNow()+".json";
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); toast("Exported JSON backup"); };
 $("#btnImport").onclick=()=>$("#fileInput").click();
-$("#fileInput").onchange=e=>{ const f=e.target.files[0]; if(!f) return;
-  const rd=new FileReader(); rd.onload=()=>{ try{ const d=JSON.parse(rd.result);
-    if(!d.sections) throw 0; state=normalize(d); queueSave(); render(); toast("Scorecard imported");
-  }catch(err){ toast("That file isn't a valid scorecard export"); } };
+$("#fileInput").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader();
+  rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(!d.sections) throw 0; state=normalize(d); persist(); render(); toast("Scorecard imported"); }
+    catch(err){ toast("That file isn't a valid scorecard export"); } };
   rd.readAsText(f); e.target.value=""; };
-$("#btnReset").onclick=()=>{ if(confirm("Reset to the default Mailmend scorecard? Your current setup will be replaced (export first if you want a copy).")){
-  state=seed(); queueSave(); render(); toast("Reset to defaults"); } };
-
-$("#autoBalance").onchange=e=>{ state.autoBalance=e.target.checked;
-  if(state.autoBalance){ normalizeAllGroups(); }
-  queueSave(); render();
-  toast(state.autoBalance?"Auto-balance on — weights kept at 100%":"Auto-balance off — weights are free"); };
-
-/* settings popover */
+$("#btnReset").onclick=()=>uiConfirm("Reset to the default Mailmend scorecard? Your current setup and history will be replaced (export first if you want a copy).",()=>{
+  state=seed(); view="scorecard"; persist(); render(); toast("Reset to defaults"); });
+$("#autoBalance").onchange=e=>{ state.autoBalance=e.target.checked; if(state.autoBalance) normalizeAllGroups();
+  afterEdit(); render(); toast(state.autoBalance?"Auto-balance on — weights kept at 100%":"Auto-balance off — weights are free"); };
 function openPop(){ $("#setCap").value=state.cap; $("#setExc").value=Math.round(state.thresholds.exceeding*100);
-  $("#setMeet").value=Math.round(state.thresholds.meeting*100); $("#setBelow").value=Math.round(state.thresholds.below*100);
-  $("#pop").classList.add("open"); }
+  $("#setMeet").value=Math.round(state.thresholds.meeting*100); $("#setBelow").value=Math.round(state.thresholds.below*100); $("#pop").classList.add("open"); }
 function closePop(){ $("#pop").classList.remove("open"); }
 $("#btnSettings").onclick=openPop; $("#popClose").onclick=closePop; $("#popCancel").onclick=closePop;
 $("#pop").addEventListener("click",e=>{ if(e.target===$("#pop")) closePop(); });
-$("#popSave").onclick=()=>{
-  const cap=Number($("#setCap").value)||1.2;
+$("#sigClear").onclick=()=>setupCanvas();
+$("#sigPrev").onclick=()=>{ const img=state.savedSignatures&&state.savedSignatures[sigSigner]; if(!img) return;
+  const im=new Image(); im.onload=()=>{ const c=$("#sigCanvas"); const r=c.getBoundingClientRect(); setupCanvas();
+    const scale=Math.min(r.width/im.width, r.height/im.height); const w=im.width*scale, h=im.height*scale;
+    sigCtx.drawImage(im,(r.width-w)/2,(r.height-h)/2,w,h); sigHasInk=true; }; im.src=img; };
+$("#sigConfirm").onclick=()=>{ if(!sigHasInk){ toast("Please draw a signature or use your previous one"); return; }
+  applySignature(sigSigner,$("#sigCanvas").toDataURL("image/png")); };
+$("#sigCancel").onclick=closeSig; $("#sigClose").onclick=closeSig;
+$("#sigPop").addEventListener("click",e=>{ if(e.target===$("#sigPop")) closeSig(); });
+let confirmCb=null;
+function uiConfirm(msg,cb){ $("#confirmMsg").textContent=msg; confirmCb=cb; $("#confirmPop").classList.add("open"); }
+function closeConfirm(){ $("#confirmPop").classList.remove("open"); confirmCb=null; }
+$("#confirmNo").onclick=closeConfirm;
+$("#confirmYes").onclick=()=>{ const cb=confirmCb; closeConfirm(); if(cb) cb(); };
+$("#confirmPop").addEventListener("click",e=>{ if(e.target===$("#confirmPop")) closeConfirm(); });
+(function(){ const c=$("#sigCanvas"); if(!c) return;
+  c.addEventListener("mousedown",sigStart); c.addEventListener("mousemove",sigMove); window.addEventListener("mouseup",sigEnd);
+  c.addEventListener("touchstart",sigStart,{passive:false}); c.addEventListener("touchmove",sigMove,{passive:false}); c.addEventListener("touchend",sigEnd); })();
+$("#popSave").onclick=()=>{ const cap=Number($("#setCap").value)||1.2;
   let ex=Number($("#setExc").value)/100, me=Number($("#setMeet").value)/100, be=Number($("#setBelow").value)/100;
-  state.cap=Math.max(1,cap);
-  state.thresholds={exceeding:ex,meeting:Math.min(me,ex),below:Math.min(be,me)};
-  closePop(); queueSave(); buildBand(); recompute(); toast("Parameters updated");
-};
-
-/* ---------- normalize imported / loaded data ---------- */
+  state.cap=Math.max(1,cap); state.thresholds={exceeding:ex,meeting:Math.min(me,ex),below:Math.min(be,me)};
+  closePop(); afterEdit(); render(); toast("Parameters updated"); };
 function normalize(d){
-  const s={cap:Number(d.cap)||1.2, autoBalance:d.autoBalance!==false,
-    thresholds:{exceeding:(d.thresholds&&+d.thresholds.exceeding)||1,
-      meeting:(d.thresholds&&+d.thresholds.meeting)||0.9, below:(d.thresholds&&+d.thresholds.below)||0.75},
-    period:PERIODS.some(p=>p[0]===d.period)?d.period:"q1",
-    sections:(d.sections||[]).map(sec=>({id:nid(),name:sec.name||"Category",weight:sec.weight??0,
-      metrics:(sec.metrics||[]).map(m=>({id:nid(),name:m.name||"Metric",dir:m.dir==="L"?"L":"H",
-        unit:m.unit||"",weight:m.weight??0,target:m.target??"",formula:m.formula||"",
-        actuals:{q1:m.actuals?.q1??"",q2:m.actuals?.q2??"",q3:m.actuals?.q3??"",q4:m.actuals?.q4??"",fy:m.actuals?.fy??""}}))
-    }))};
-  return s;
+  const st={cap:Number(d.cap)||1.2, autoBalance:d.autoBalance!==false,
+    thresholds:{exceeding:(d.thresholds&&+d.thresholds.exceeding)||1,meeting:(d.thresholds&&+d.thresholds.meeting)||0.9,below:(d.thresholds&&+d.thresholds.below)||0.75},
+    sections:(d.sections||[]).map(sec=>({id:sec.id||nid(),name:sec.name||"Category",weight:sec.weight==null?0:sec.weight,
+      metrics:(sec.metrics||[]).map(m=>{const o={id:m.id||nid(),name:m.name||"Metric",dir:m.dir==="L"?"L":"H",unit:m.unit||"",weight:m.weight==null?0:m.weight,formula:m.formula||""}; if(m.defTarget!==undefined)o.defTarget=m.defTarget; return o;})})),
+    months:{}, history:Array.isArray(d.history)?d.history:[], currentMonth:d.currentMonth||ymNow(), savedSnapshot:null,
+    signoffs:(d.signoffs&&typeof d.signoffs==="object")?d.signoffs:{}, savedSignatures:(d.savedSignatures&&typeof d.savedSignatures==="object")?d.savedSignatures:{}, signatories:(Array.isArray(d.signatories)&&d.signatories.length)?d.signatories:["Deji","Miles"]};
+  const months=d.months&&typeof d.months==="object"?d.months:{};
+  Object.keys(months).forEach(mk=>{ const mo=months[mk]||{}; const metrics=(mo.metrics&&typeof mo.metrics==="object")?mo.metrics:{};
+    const cleanM={}; Object.keys(metrics).forEach(id=>{ const v=metrics[id]||{}; cleanM[id]={target:v.target==null?"":v.target,actual:v.actual==null?"":v.actual,note:v.note==null?"":v.note}; });
+    st.months[mk]={label:ymLabel(mk),metrics:cleanM}; });
+  if(!Object.keys(st.months).length){ st.months[st.currentMonth]={label:ymLabel(st.currentMonth),metrics:{}}; }
+  if(!st.months[st.currentMonth]) st.currentMonth=Object.keys(st.months).sort()[0];
+  st.periodType=pType(st.currentMonth); st.year=pYear(st.currentMonth);
+  state=st; Object.keys(st.months).forEach(k=>ensureMonth(k)); st.savedSnapshot=snapshotOf(st);
+  return st;
 }
-
-/* ---------- init ---------- */
 (async function init(){
   const saved=await loadSaved();
-  if(saved&&saved.sections) state=normalize(saved);
-  render();
+  if(saved&&saved.sections){ state=normalize(saved); }
+  else state=seed();
+  ensureMonth(CM()); render();
 })();
 </script>
 </body>
